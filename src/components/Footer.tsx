@@ -1,32 +1,26 @@
-import { Github, Linkedin, Mail, BookOpen } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { Container } from './ui';
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/h10khxn' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hamdankhan1704' },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-10 border-t border-gray-700">
-      <div className="max-w-6xl mx-auto px-4 text-center space-y-6">
-        
-        {/* Social Links with Gradient and Hover Animation */}
-        <div className="flex justify-center gap-6 mb-6">
-          <a href="https://github.com/h10khxn" target="_blank" rel="noopener noreferrer" className="gradient-icon transition-transform transform hover:scale-125">
-            <Github className="w-8 h-8" />
-          </a>
-          <a href="https://www.linkedin.com/in/hamdankhan1704" target="_blank" rel="noopener noreferrer" className="gradient-icon transition-transform transform hover:scale-125">
-            <Linkedin className="w-8 h-8" />
-          </a>
-          <a href="mailto:hamdan.khan@ontariotechu.net" className="gradient-icon transition-transform transform hover:scale-125">
-            <Mail className="w-8 h-8" />
-          </a>
-          <a href="/blog" className="gradient-icon transition-transform transform hover:scale-125">
-            <BookOpen className="w-8 h-8" />
-          </a>
-        </div>
-
-        {/* Gradient Animated Text with a Glow Effect */}
-        <p className="text-lg md:text-xl font-semibold">
-          Designed and Developed by{" "}
-          <span className="animated-gradient-text">Hamdan Khan</span> 
-        </p>
-      </div>
+    <footer className="border-t border-white/[0.06] bg-[#0a0a0b] py-8">
+      <Container className="flex flex-col items-center justify-between gap-4 text-sm text-zinc-500 sm:flex-row">
+        <p>© {new Date().getFullYear()} Hamdan Khan</p>
+        <nav className="flex items-center gap-6" aria-label="Footer">
+          {links.map(({ label, href }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+              {label}
+            </a>
+          ))}
+          <Link to="/blog" className="transition-colors hover:text-white">Blog</Link>
+          <a href="/resume.pdf" className="transition-colors hover:text-white">Résumé</a>
+        </nav>
+      </Container>
     </footer>
   );
 }

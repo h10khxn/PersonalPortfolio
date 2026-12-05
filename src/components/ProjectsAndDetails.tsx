@@ -9,7 +9,8 @@ interface Project {
   description: string;
   tech: string[];
   image: string;
-  date: string;
+  date?: string;
+  status?: string;
   links?: {
     live?: string;
     github?: string;
@@ -19,46 +20,53 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
+    title: "Nuclear Workforce Skill Demand Pipeline",
+    description: "Sole developer of a daily Python data pipeline for Ontario Tech's Office of the President. It discovers job postings from multiple job sites and Wayback Machine archives, then deduplicates, validates and loads 2,300+ postings into a SQLite relational database. The Anthropic Claude Batch API, with prompt engineering and Pydantic schema-validated structured outputs, extracts 25,000+ competency records, normalized into ~80 skill themes with NOC 2021 occupation tagging. Batching, prompt caching and per-run cost caps keep spend down. A read-only Streamlit dashboard covers skill demand, geography and employers, plus a Transition Matcher that shows workers from adjacent sectors (including military/CAF) which skills they already have and which nuclear-specific gaps remain. I caught an LLM contamination bug where a worked example in my own prompt was echoed into about 30 unrelated outputs, traced the root cause, and added an automated contamination check, a prompt-safety lint and a human review queue. Reliability and quality: isolated pipeline stages, run logs, data-quality checks, robots.txt compliance and backoff for every scraper, a fixtures-only pytest regression suite, and GitHub Actions CI with coverage on every push and pull request. Presented to the university President and handed off to university IT with schema and operating docs.",
+    tech: ["Python", "Claude API (Batch)", "Pydantic", "SQLite", "Streamlit", "pytest", "GitHub Actions", "Web Scraping"],
+    image: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&q=80&w=800",
+    date: "2026",
+  },
+  {
+    id: 2,
+    title: "Rock-Paper-Scissors vs. a Move-Predicting AI",
+    description: "Webcam game built for my booth at Ontario Tech's Reverse Career Fair (Oct 7, 2026). MediaPipe hand tracking reads the player's gesture, and the AI predicts each player's next move from crowd statistics and per-player Markov models. A commit-reveal step locks in the AI's move before the player shows theirs, so it can't cheat. I raised gesture recognition accuracy to about 93% (rock), 96% (paper) and 81% (scissors) by analyzing labelled playtest data and fixing each failure mode. The booth screen linked to my link hub with a QR code. Built with Claude Code.",
+    tech: ["Python", "MediaPipe", "Markov Models", "Computer Vision", "Claude Code"],
+    image: "https://images.unsplash.com/photo-1527430253228-e93688616381?auto=format&fit=crop&q=80&w=800",
+    date: "2026",
+  },
+  {
+    id: 3,
+    title: "LLM Fine-Tuning with QLoRA",
+    description: "An ongoing exploration of fine-tuning 12B-parameter open models (Mistral Nemo, Gemma 3, LLaMA 3.2) with QLoRA, using RunPod GPU instances and Hugging Face tooling. The goal is to learn the full workflow end to end: preparing data, configuring 4-bit quantized adapters, training on rented GPUs and evaluating the results.",
+    tech: ["QLoRA", "Hugging Face", "RunPod", "Mistral Nemo", "Gemma 3", "LLaMA 3.2"],
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
+    status: "Exploration",
+  },
+  {
+    id: 4,
+    title: "Automated Rail System Log Analyzer",
+    description: "Parsed raw rail system diagnostic logs with Python and shell scripts, then summarized the results with BART transformer models. Identified 100% of defects across 50+ diagnostic outputs and cut manual inspection by 70%.",
+    tech: ["Python", "Shell", "NLP", "BART"],
+    image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&q=80&w=800",
+  },
+  {
+    id: 5,
+    title: "Intelligent Route Planning Agent",
+    description: "SOFE 3720 (Intro to AI) group project comparing Uniform Cost Search, A* and Greedy Best-First search on synthetic Euclidean campus graphs of 12 to 25 nodes. I led the team of four and owned graph development, writing the synthetic graph generator; teammates handled visualization, algorithms and benchmarking.",
+    tech: ["Python", "A* Search", "UCS", "Greedy Search", "Graph Generation"],
+    image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800",
+    date: "Fall 2026",
+  },
+  {
+    id: 6,
     title: "Hospital Laboratory Database System",
-    description: "Led development of a system to automate test ordering, result processing, and billing for a hospital labratory.",
-    tech: ["PHP", "REST API","Fetch API", "MySQL", "HTML", "CSS", "JavaScript"],
+    description: "Led development of a hospital lab management web app (course project) that automates test ordering, result processing and billing, backed by a MySQL database and a PHP REST API.",
+    tech: ["PHP", "REST API", "MySQL", "SQL", "JavaScript", "HTML", "CSS"],
     image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=800",
     date: "2024",
   },
   {
-    id: 2,
-    title: "AI Trading Bot",
-    description: "Built an AI-powered stock advisory system that monitors equities, pulls live news and financial data, and uses Claude AI to recommend buy/sell/hold positions with a confidence score. Implements a triple-check analysis engine across news sentiment, price technicals, and fundamentals — a recommendation only fires when at least 2 of 3 tracks agree. Hardcoded risk rules enforce position limits, stop-losses, and event blackouts. Paper trading runs live through Alpaca Markets with full trade logging in SQLite.",
-    tech: ["Python", "Claude AI", "Alpaca Markets API", "SQLite", "REST APIs"],
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800",
-    date: "2025",
-  },
-  {
-    id: 3,
-    title: "2D Tower Defense Game",
-    description: "Developed a Tower Defense game with HTML, CSS, and JavaScript, focusing on strategic gameplay, dynamic enemy waves, and resource management.",
-    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
-    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=800",
-    date: "2023",
-  },
-  {
-    id: 4,
-    title: "SWE Interview Coach",
-    description: "Built a full AI mock interview platform covering LeetCode-style coding, system design, and behavioral rounds for Google, Amazon, Microsoft, and Meta. Ingested 150+ LeetCode problems, system design guides, and STAR behavioral examples into a ChromaDB vector store with metadata-filtered retrieval per company and interview type. Fine-tuned Mistral 7B using LoRA on 300 synthetically generated interviewer Q&A pairs, trained on Google Colab and deployed to HuggingFace Spaces. Each answer is scored 1-10 with specific feedback and a concrete improvement tip. Sessions wrap with a summary of weak areas across all 5 questions.",
-    tech: ["Python", "Mistral 7B", "LoRA", "ChromaDB", "HuggingFace", "Google Colab", "RAG"],
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800",
-    date: "2025",
-  },
-  {
-    id: 5,
-    title: "AI Controlled 2D Car Racing Game",
-    description: "Developed and trained an AI model using Reinforcement Learning with a custom Deep Q- Neural Network to play and adaptively improve performance in my 2D car racing game.",
-    tech: ["Python", "Pygame", "NumPy", "Gym", "Stable Baseline3"],
-    image: "https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&q=80&w=800",
-    date: "2024",
-  },
-  {
-    id: 6,
+    id: 7,
     title: "Weather App",
     description: "Developed a weather app that displays the current weather and forecast for any location around the world. Favorited cities displayed on main page. Used a Rest API to fetch weather data.",
     tech: ["React", "TypeScript", "Tanstack Query", "Tailwind CSS", "OpenWeatherMap Rest API"],
@@ -69,23 +77,23 @@ const projects: Project[] = [
     }
   },
   {
-    id: 7,
+    id: 8,
+    title: "2D Tower Defense Game",
+    description: "Developed a Tower Defense game with HTML, CSS, and JavaScript, focusing on strategic gameplay, dynamic enemy waves, and resource management.",
+    tech: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=800",
+    date: "2023",
+  },
+  {
+    id: 9,
     title: "Personal Portfolio",
-    description: "Designed and built this portfolio from scratch — a React + TypeScript SPA with a video hero, aurora mesh visual theme, animated project carousel, blog section, GitHub activity feed, and CI/CD deployment via Netlify. Focused on performance, accessibility, and a polished visual identity.",
+    description: "Designed and built this portfolio from scratch — a React + TypeScript SPA with a video hero, aurora mesh visual theme, animated project carousel, blog section, GitHub activity feed, and CI/CD deployment via Netlify. Researched web security (SQL injection, XSS, SSRF) and shipped security headers and a content security policy.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "Netlify"],
     image: "/logo.jpg",
     date: "2025",
     links: {
       live: "https://hamdankhan.dev",
     }
-  },
-  {
-    id: 8,
-    title: "Ai Doctor",
-    description: "Built an AI-powered symptom checker that predicts possible diseases based on user-selected symptoms. Trained a fine-tuned DistilBERT model on a symptom-disease dataset for accurate classification. Developed preprocessing, training, and inference pipeline from scratch.",
-    tech: ["Python", "PyTorch", "Transformers (HuggingFace)", "Pandas", "scikit-learn", "Flask", "Hugging Face Datasets"],
-    image: "/DoctorAi.jpg",
-    date: '2025',
   },
 ];
 

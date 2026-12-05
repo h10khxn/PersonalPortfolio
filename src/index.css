@@ -39,7 +39,7 @@ html {
 
 /* Background and Body Styling */
 body {
-  @apply bg-black;
+  @apply bg-[#0a0a0b] text-zinc-300 antialiased;
 }
 body, html {
   margin: 0;
@@ -54,15 +54,14 @@ body, html {
 }
 
 /* Section surfaces: sections alternate between these two so neighbours
-   read as distinct blocks instead of one long near-black gradient. */
+   read as distinct blocks. Kept neutral; teal is reserved for accents. */
 .surface-base {
-  background-color: #050507;
+  background-color: #0a0a0b;
 }
 .surface-alt {
-  background-color: #0b1519;
-  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(20, 184, 166, 0.07), transparent 70%);
-  border-top: 1px solid rgba(45, 212, 191, 0.08);
-  border-bottom: 1px solid rgba(45, 212, 191, 0.08);
+  background-color: #111113;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* Film-grain overlay for hero depth */

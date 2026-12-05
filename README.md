@@ -35,3 +35,5 @@ public/         images, hero video, resume.pdf, robots.txt, sitemap.xml
 ```
 
 Project, experience and skill data live at the top of their component files, so updating content is a one-file change.
+
+When you add a project or blog post, also add its URL to `public/sitemap.xml`.

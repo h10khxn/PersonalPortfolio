@@ -1,7 +1,7 @@
 import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
 import { SectionBody, SectionHeader, Reveal, cardClass } from './ui';
 
-const EMAIL = 'hkssocials@gmail.com';
+const EMAIL = 'hamdan.khan@ontariotechu.net';
 
 const socials = [
   { icon: Github, title: 'GitHub', desc: 'github.com/h10khxn', href: 'https://github.com/h10khxn' },

@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
-import { SectionBody, SectionHeader, Reveal, cardClass } from './ui';
+import { Stage } from './ui';
 
 const EMAIL = 'hamdan.khan@ontariotechu.net';
 
@@ -11,43 +11,42 @@ const socials = [
 
 export default function Contact() {
   return (
-    <SectionBody>
-      <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+    <Stage
+      index="07"
+      name="Serve"
+      title="Get in touch"
+      description="Open to new projects, co-op opportunities, and interesting conversations. I usually reply within 24 hours."
+    >
+      <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
-          <SectionHeader
-            eyebrow="Contact"
-            title="Get in touch"
-            description="Open to new projects, co-op opportunities, and interesting conversations. I usually reply within 24 hours."
-          />
-          <Reveal>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-teal-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
-            >
-              <Mail className="h-4 w-4" />
-              Email me
-            </a>
-          </Reveal>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="break-all font-expanded text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-process underline decoration-2 underline-offset-[6px] transition-colors hover:text-process-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-process sm:text-[2.4rem]"
+          >
+            {EMAIL}
+          </a>
+          <p className="mt-4 text-[15px] text-steel">Email is the fastest way to reach me.</p>
         </div>
 
-        <Reveal className={`${cardClass} divide-y divide-white/[0.06]`}>
+        <ul className="divide-y divide-ink/15 border-y-2 border-ink">
           {socials.map(({ icon: Icon, title, desc, href }) => (
-            <a
-              key={title}
-              href={href}
-              {...(href.startsWith('mailto') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-              className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:bg-white/[0.05]"
-            >
-              <Icon className="h-5 w-5 flex-shrink-0 text-zinc-400" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-white">{title}</span>
-                <span className="block truncate text-xs text-zinc-500">{desc}</span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-zinc-600 transition-colors group-hover:text-teal-400" />
-            </a>
+            <li key={title}>
+              <a
+                href={href}
+                {...(href.startsWith('mailto') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                className="group flex items-center gap-4 px-1 py-4 transition-colors hover:bg-plate focus:outline-none focus-visible:bg-plate sm:px-3"
+              >
+                <Icon className="h-5 w-5 flex-shrink-0 text-steel group-hover:text-process" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold text-ink">{title}</span>
+                  <span className="block truncate font-condensed text-[14px] text-steel">{desc}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-steel transition-colors group-hover:text-process" />
+              </a>
+            </li>
           ))}
-        </Reveal>
+        </ul>
       </div>
-    </SectionBody>
+    </Stage>
   );
 }

@@ -1,4 +1,4 @@
-import { SectionBody, SectionHeader, Reveal } from './ui';
+import { Stage } from './ui';
 
 // Verification links (`url`) are kept in the data but not shown for now.
 const certifications = [
@@ -48,32 +48,56 @@ const certifications = [
   }
 ];
 
+type Cert = (typeof certifications)[number];
+
+// Three states: finished, currently enrolled, or planned (not yet earned).
+const stateOf = (c: Cert) =>
+  'planned' in c && c.planned ? 'planned' : /enrolled/i.test(c.date) ? 'running' : 'passed';
+
+const earned = certifications.filter((c) => stateOf(c) === 'passed').length;
+
+function State({ cert }: { cert: Cert }) {
+  const state = stateOf(cert);
+  if (state === 'passed') {
+    return (
+      <span className="inline-flex items-center gap-1.5 font-condensed text-[14px] font-semibold text-ink">
+        <span className="h-2 w-2 rounded-full bg-ink" />
+        Completed
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5 font-condensed text-[14px] font-semibold text-alarm-text">
+      <span className={`h-2 w-2 rounded-full border-2 border-alarm ${state === 'planned' ? 'border-dashed' : ''}`} />
+      {state === 'planned' ? 'Planned, not yet earned' : 'In progress'}
+    </span>
+  );
+}
+
 export default function Certifications() {
   return (
-    <SectionBody>
-      <SectionHeader eyebrow="Certifications" title="Courses and certificates" />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {certifications.map((cert, i) => (
-          <Reveal
-            key={cert.title}
-            delay={Math.min(i, 5) * 0.04}
-            className={`rounded-xl border p-6 ${
-              cert.planned ? 'border-dashed border-amber-400/30 bg-transparent' : 'border-white/10 bg-white/[0.02]'
-            }`}
-          >
-            {cert.planned && (
-              <p className="mb-3 inline-block rounded-md border border-amber-400/30 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-amber-300">
-                Planned · not yet earned
+    <Stage
+      index="04"
+      name="Validate"
+      log={`${earned} completed, ${certifications.length - earned} open`}
+      title="Courses and certificates"
+    >
+      <ul className="divide-y divide-ink/15 border-y-2 border-ink">
+        {certifications.map((cert) => (
+          <li key={cert.title} className="grid gap-x-10 gap-y-2 py-6 md:grid-cols-[1fr_13rem]">
+            <div className="max-w-3xl">
+              <h3 className="font-semibold text-ink">{cert.title}</h3>
+              <p className="mt-0.5 font-condensed text-[14px] text-steel">
+                {cert.issuer}, {cert.date.replace(/^Planned: /, '')}
               </p>
-            )}
-            <h3 className="font-semibold leading-snug text-white">{cert.title}</h3>
-            <p className="mt-1 text-sm text-zinc-500">
-              {cert.issuer} · {cert.date}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">{cert.description}</p>
-          </Reveal>
+              <p className="mt-2 text-[15px] leading-relaxed text-steel">{cert.description}</p>
+            </div>
+            <div className="md:pt-0.5 md:text-right">
+              <State cert={cert} />
+            </div>
+          </li>
         ))}
-      </div>
-    </SectionBody>
+      </ul>
+    </Stage>
   );
 }

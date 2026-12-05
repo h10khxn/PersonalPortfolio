@@ -1,49 +1,50 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { posts } from '../data/posts';
-import { SectionBody, SectionHeader, Reveal, cardClass } from './ui';
+import { Stage } from './ui';
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 export default function BlogTeaser() {
   const recent = posts.slice(0, 3);
 
   return (
-    <SectionBody>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeader
-          eyebrow="Writing"
-          title="Recent posts"
-          description="Notes on systems, software, and things I'm building or researching."
-        />
+    <Stage
+      index="05"
+      name="Load"
+      log={`${posts.length} posts published`}
+      title="Recent posts"
+      description="Notes on systems, software, and things I'm building or researching."
+      aside={
         <Link
           to="/blog"
-          className="mb-10 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-teal-400 focus:outline-none focus-visible:underline sm:mb-12"
+          className="text-[15px] font-semibold text-process underline decoration-2 underline-offset-4 hover:text-process-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-process"
         >
-          All posts
-          <ArrowRight className="h-4 w-4" />
+          Read all posts
         </Link>
-      </div>
-
-      <div className="grid gap-5 md:grid-cols-3">
-        {recent.map((post, i) => (
-          <Reveal key={post.slug} delay={i * 0.04}>
+      }
+    >
+      <ul className="divide-y divide-ink/15 border-y-2 border-ink">
+        {recent.map((post) => (
+          <li key={post.slug}>
             <Link
               to={`/blog/${post.slug}`}
-              className={`group flex h-full flex-col ${cardClass} p-6 transition-colors duration-200 hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400`}
+              className="group grid gap-x-10 gap-y-2 px-1 py-6 transition-colors hover:bg-plate focus:outline-none focus-visible:bg-plate sm:px-4 md:grid-cols-[9rem_1fr]"
             >
-              <p className="text-xs text-zinc-500">
-                {new Date(post.date).toLocaleDateString('en-CA', { month: 'short', year: 'numeric', timeZone: 'UTC' })}
-                {' · '}
-                {post.readTime} min read
+              <p className="font-condensed text-[14px] text-steel md:pt-1">
+                {formatDate(post.date)}
+                <span className="block">{post.readTime} min read</span>
               </p>
-              <h3 className="mt-3 font-semibold leading-snug text-white transition-colors group-hover:text-teal-400">
-                {post.title}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{post.excerpt}</p>
-              <p className="mt-5 text-xs text-zinc-500">{post.tags.slice(0, 3).join(' · ')}</p>
+              <div className="max-w-2xl">
+                <h3 className="font-expanded text-xl font-bold leading-snug tracking-[-0.01em] text-ink group-hover:text-process">
+                  {post.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-steel">{post.excerpt}</p>
+              </div>
             </Link>
-          </Reveal>
+          </li>
         ))}
-      </div>
-    </SectionBody>
+      </ul>
+    </Stage>
   );
 }

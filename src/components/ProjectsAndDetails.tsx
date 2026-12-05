@@ -65,6 +65,14 @@ const projects: Project[] = [
     date: "Fall 2026",
   },
   {
+    id: 10,
+    title: "Afiq Technology Solutions Website",
+    summary: "Static website for a consulting firm, built with HTML, CSS and JavaScript and hosted on Netlify, with a dark navy and cyan design.",
+    description: "Designed and built a static marketing website for Afiq Technology Solutions, a technology consulting firm, using plain HTML, CSS and JavaScript, hosted on Netlify. The site uses a dark navy and cyan design and presents the firm's work through anonymized case studies. After deployment I resolved the site's DNS, SSL and Google Search Console issues.",
+    tech: ["HTML", "CSS", "JavaScript", "Netlify", "DNS", "Google Search Console"],
+    image: "/afiq-site.svg",
+  },
+  {
     id: 6,
     title: "Hospital Laboratory Database System",
     summary: "Hospital lab web app that automates test ordering, results and billing on a MySQL database and PHP REST API.",

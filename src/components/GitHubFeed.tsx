@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef, type ComponentType } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Github, GitCommit, GitBranch, GitPullRequest, Star, ExternalLink, RefreshCw, BookOpen } from 'lucide-react';
+import { Github, GitCommit, GitBranch, GitPullRequest, Star, ExternalLink, RefreshCw, BookOpen, type LucideIcon } from 'lucide-react';
 
 // ─── Types ──────────────────────────────────────────────────────────────────────
 
@@ -31,7 +31,7 @@ interface GitHubRepo {
 
 interface FeedItem {
   id: string;
-  icon: ComponentType<{ size?: number; className?: string }>;
+  icon: LucideIcon;
   iconColor: string;
   iconBg: string;
   label: string;

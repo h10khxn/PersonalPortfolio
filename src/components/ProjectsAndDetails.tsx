@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Calendar, ArrowLeft, Globe, Github, Briefcase } from 'lucide-react';
@@ -97,6 +97,13 @@ const projects: Project[] = [
   },
 ];
 
+// Small pill for unfinished work (e.g. "Exploration", "In progress")
+const StatusBadge = ({ status }: { status: string }) => (
+  <span className="px-2 py-0.5 text-[10px] sm:text-xs uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
+    {status}
+  </span>
+);
+
 // ─── Project Card ────────────────────────────────────────────────────────────
 
 const ProjectCard = ({ project, index, currentIndex, totalProjects, onClick }: {
@@ -139,10 +146,17 @@ const ProjectCard = ({ project, index, currentIndex, totalProjects, onClick }: {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
           <div className="absolute inset-0 p-5 sm:p-6 flex flex-col justify-end">
-            <div className="flex items-center gap-2 text-teal-400 mb-2">
-              <Calendar className="w-3.5 h-3.5" />
-              <span className="text-xs sm:text-sm">{project.date}</span>
-            </div>
+            {(project.date || project.status) && (
+              <div className="flex items-center gap-2 text-teal-400 mb-2">
+                {project.date && (
+                  <>
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span className="text-xs sm:text-sm">{project.date}</span>
+                  </>
+                )}
+                {project.status && <StatusBadge status={project.status} />}
+              </div>
+            )}
             <h3 className="text-lg sm:text-2xl font-bold text-white mb-2 group-hover:text-teal-300 transition-colors leading-tight">
               {project.title}
             </h3>
@@ -242,10 +256,17 @@ export default function ProjectsAndDetails() {
             </div>
 
             <div className="p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-teal-400 mb-4">
-                <Calendar className="w-4 h-4" />
-                <span className="text-sm">{project.date}</span>
-              </div>
+              {(project.date || project.status) && (
+                <div className="flex items-center gap-2 text-teal-400 mb-4">
+                  {project.date && (
+                    <>
+                      <Calendar className="w-4 h-4" />
+                      <span className="text-sm">{project.date}</span>
+                    </>
+                  )}
+                  {project.status && <StatusBadge status={project.status} />}
+                </div>
+              )}
               <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-300 mb-4">
                 {project.title}
               </h2>

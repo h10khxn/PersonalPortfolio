@@ -4,65 +4,66 @@ import { Code2, Database, Cloud, Layout, Cpu, BrainCircuit, Sparkles } from 'luc
 
 const skills = [
   {
-    category: "Frontend Development",
-    icon: Layout,
-    color: "from-blue-500 to-cyan-400",
-    items: ["HTML", "JavaScript", "TypeScript", "React.js", "Tailwind CSS"],
-    description: "Crafting responsive, interactive user experiences"
-  },
-  {
-    category: "Backend Development",
+    category: "Languages",
     icon: Code2,
     color: "from-violet-500 to-purple-400",
-    items: ["Java", "Python", "C / C++", "API's", "PHP", "Node.js", "Embedded Software"],
-    description: "Building robust, scalable server-side solutions"
+    items: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "Bash / Shell", "PowerShell", "PHP", "HTML / CSS"],
+    description: "The languages I build and automate with"
   },
   {
-    category: "Database Systems",
+    category: "Data Engineering",
     icon: Database,
-    color: "from-emerald-500 to-teal-400", 
-    items: ["MySQL", "SQL"],
-    description: "Designing efficient data storage and retrieval systems"
+    color: "from-emerald-500 to-teal-400",
+    items: ["ETL Pipelines", "SQLite", "MySQL", "Relational DB Design", "Pydantic", "Data Validation", "Data-Quality Testing", "Web Scraping"],
+    description: "Collecting, validating and modelling messy real-world data"
   },
   {
-    category: "Cloud & DevOps",
-    icon: Cloud,
-    color: "from-orange-500 to-red-400",
-    items: ["CI/CD", "Docker", "Version Control (Git)", "Jira", "Integration Testing"],
-    description: "Automating deployment and infrastructure management"
-  },
-  {
-    category: "ML & Automation",
+    category: "AI / ML",
     icon: BrainCircuit,
     color: "from-pink-500 to-rose-400",
     items: [
-      "Python",
-      "Data Structures And Algorithms", 
-      "Deep Learning",
-      "APIs and Automation",
-      "Object-Oriented Programming",
-      "GUI Automation",
-      "Web Scraping",
+      "Claude API (Batch, Prompt Caching)",
+      "LLM Structured Outputs",
+      "Prompt Engineering",
+      "LLM Evaluation",
+      "Claude Code Subagents",
+      "MediaPipe",
+      "Markov Models",
+      "BART (NLP)",
+      "QLoRA (exploring)",
     ],
-    description: "Building intelligent systems and automation solutions"
+    description: "Putting LLMs and models to work, then checking their output"
   },
   {
-    category: "System Design",
+    category: "Web & Backend",
+    icon: Layout,
+    color: "from-blue-500 to-cyan-400",
+    items: ["React", "Node.js", "REST APIs", "Streamlit", "Tailwind CSS", "Netlify"],
+    description: "Dashboards, APIs and front ends"
+  },
+  {
+    category: "Testing & DevOps",
+    icon: Cloud,
+    color: "from-orange-500 to-red-400",
+    items: ["pytest", "Regression Testing", "End-to-End Testing", "GitHub Actions", "Jenkins CI/CD", "Docker", "Kubernetes", "Git / GitHub", "Linux"],
+    description: "Shipping changes safely with tests and CI"
+  },
+  {
+    category: "Controls & Automation",
     icon: Cpu,
-    color: "from-indigo-500 to-blue-400",
+    color: "from-amber-500 to-yellow-400",
     items: [
-      "Microservices",
-      "Distributed Systems",
-      "Systems Integration",
-      "Real-time Pipelines",
-      "Scalability",
-      "Performance",
-      "Architecture",
-      "Design Patterns",
-      "Design Views",
-      "Databases",
+      "SCADA / HMI",
+      "ADMS / EMS / DMS",
+      "GE D20 / D25 RTUs",
+      "Eaton SMP Gateways",
+      "DNP3",
+      "IEC 61850",
+      "TCP/IP & UDP",
+      "Commissioning",
+      "NERC CIP / NPCC / IESO",
     ],
-    description: "Architecting scalable, maintainable software systems"
+    description: "Power-grid control systems from field device to control room"
   },
 ];
 

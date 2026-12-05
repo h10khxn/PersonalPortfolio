@@ -1,0 +1,34 @@
+# hamdankhan.dev
+
+My personal portfolio: a React + TypeScript single-page app, live at **[hamdankhan.dev](https://hamdankhan.dev)**.
+
+## What's on it
+
+- **Experience**: Jr. Data Analyst at Ontario Tech University (Office of the President), Protection, Control & Automation co-op at Hydro One, and Software Engineer Intern at Wouessi Digital
+- **Projects**: an LLM-powered nuclear workforce skill-demand pipeline, a rock-paper-scissors AI that predicts your next move, QLoRA fine-tuning experiments, and more
+- **Blog**: write-ups on CI/CD, data parsing and telemetry reliability
+- **Live GitHub activity feed** pulled from the GitHub API
+
+## Stack
+
+React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · React Router · Netlify (security headers + CSP in `netlify.toml`)
+
+## Run locally
+
+```bash
+npm ci
+npm run dev      # http://localhost:5173
+npm run build    # typecheck + production build to dist/
+```
+
+## Structure
+
+```
+src/
+  components/   page sections (Hero, Experience, ProjectsAndDetails, Skills, ...)
+  pages/        Portfolio, BlogIndex, BlogPost
+  data/posts.ts blog content
+public/         images, hero video, resume.pdf, robots.txt, sitemap.xml
+```
+
+Project, experience and skill data live at the top of their component files, so updating content is a one-file change.

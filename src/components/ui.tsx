@@ -147,6 +147,6 @@ export const cardClass = 'rounded-[3px] border border-ink/15 bg-plate';
 
 /** Primary and secondary button styles. */
 export const buttonPrimary =
-  'inline-flex items-center gap-2 rounded-[3px] bg-process px-5 py-2.5 text-[15px] font-semibold text-plate transition-colors hover:bg-process-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-process focus-visible:ring-offset-2 focus-visible:ring-offset-panel';
+  'inline-flex items-center gap-2 rounded-[3px] bg-process px-5 py-2.5 text-[15px] font-semibold text-panel transition-colors hover:bg-process-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-process focus-visible:ring-offset-2 focus-visible:ring-offset-panel';
 export const buttonSecondary =
   'inline-flex items-center gap-2 rounded-[3px] border border-ink/30 px-5 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink hover:bg-plate focus:outline-none focus-visible:ring-2 focus-visible:ring-process';

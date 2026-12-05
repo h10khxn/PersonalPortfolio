@@ -79,7 +79,7 @@ function Extraction() {
 
   return (
     <figure
-      className="w-full max-w-[34rem] overflow-hidden rounded-[3px] border border-ink/20 bg-plate shadow-[0_1px_0_rgba(25,32,36,0.08)]"
+      className="w-full max-w-[34rem] overflow-hidden rounded-[3px] border border-ink/20 bg-plate shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]"
       aria-label="Animation: a short bio is parsed into a structured record with five fields."
     >
       {/* Source document */}
@@ -94,7 +94,7 @@ function Extraction() {
                 key={i}
                 className={`relative transition-colors duration-300 ${
                   shown > fieldIndex(part.field)
-                    ? "bg-process/10 text-ink underline decoration-process decoration-2 underline-offset-[5px]"
+                    ? "bg-process/15 text-ink underline decoration-process decoration-2 underline-offset-[5px]"
                     : ""
                 }`}
               >
@@ -106,13 +106,13 @@ function Extraction() {
       </div>
 
       {/* Terminal */}
-      <div aria-hidden="true" className="bg-ink font-mono text-[12.5px] leading-[1.7] text-plate/90">
-        <div className="flex items-center justify-between border-b border-plate/10 px-4 py-2">
-          <span className="font-sans font-condensed text-[13px] text-plate/50">terminal</span>
+      <div aria-hidden="true" className="bg-well font-mono text-[12.5px] leading-[1.7] text-ink/90">
+        <div className="flex items-center justify-between border-b border-ink/10 px-4 py-2">
+          <span className="font-sans font-condensed text-[13px] text-ink/50">terminal</span>
           <button
             onClick={replay}
             tabIndex={-1}
-            className="rounded p-1 text-plate/50 transition-colors hover:text-plate"
+            className="rounded p-1 text-ink/50 transition-colors hover:text-ink"
             aria-label="Replay"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -120,22 +120,22 @@ function Extraction() {
         </div>
         <div className="min-h-[13.5rem] px-4 py-3">
           <div>
-            <span className="text-plate/40">$ </span>
+            <span className="text-ink/40">$ </span>
             {command}
-            {shown === 0 && <span className="animate-pulse text-[#8fb4ea]">▍</span>}
+            {shown === 0 && <span className="animate-pulse text-process">▍</span>}
           </div>
           {shown >= 1 && (
             <>
-              <div className="text-plate/40">{"{"}</div>
+              <div className="text-ink/40">{"{"}</div>
               {FIELDS.slice(0, Math.min(shown, FIELDS.length)).map((f, i, arr) => (
                 <div key={f.key} className="pl-4">
-                  <span className="text-[#8fb4ea]">"{f.key}"</span>
-                  <span className="text-plate/40">: </span>
+                  <span className="text-process">"{f.key}"</span>
+                  <span className="text-ink/40">: </span>
                   {f.value}
-                  {i < arr.length - 1 && <span className="text-plate/40">,</span>}
+                  {i < arr.length - 1 && <span className="text-ink/40">,</span>}
                 </div>
               ))}
-              {shown >= DONE && <div className="text-plate/40">{"}"}</div>}
+              {shown >= DONE && <div className="text-ink/40">{"}"}</div>}
             </>
           )}
           {shown >= DONE && <div className="mt-1 text-[#a9d58b]">✓ 1 record passed schema Person</div>}

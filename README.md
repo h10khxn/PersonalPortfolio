@@ -43,8 +43,8 @@ When you add a project or blog post, also add its URL to `public/sitemap.xml`.
 
 The home page is drawn as a process-flow diagram: each section is a numbered
 `Stage` on one flowline that fills as you scroll. The palette follows
-high-performance HMI practice (ISA-101), as used on SCADA screens: a grey panel,
-dark ink text, process blue for flow and actions, and amber only for unfinished
+high-performance HMI practice (ISA-101), dark variant: a slate panel,
+light text, process blue for flow and actions, and amber only for unfinished
 work (planned, in progress). Colours live in `tailwind.config.js`. The type is
 Archivo at three widths (`font-expanded` for headlines, normal for body,
 `font-condensed` for data), plus JetBrains Mono inside the hero terminal.

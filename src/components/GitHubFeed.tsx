@@ -10,11 +10,14 @@ interface GitHubEvent {
   repo: { name: string; url: string };
   created_at: string;
   payload: {
-    commits?: { message: string; sha: string }[];
+    // GitHub has trimmed these payloads over time (e.g. PRs no longer carry a
+    // title and pushes no longer list commits), so every field is optional.
+    commits?: { message?: string; sha?: string }[];
     ref?: string;
     ref_type?: string;
     head?: string;
-    pull_request?: { title: string; merged: boolean; html_url: string };
+    number?: number;
+    pull_request?: { title?: string; merged?: boolean; html_url?: string; number?: number };
     action?: string;
   };
 }
@@ -89,9 +92,8 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
     if (ev.type === 'PushEvent') {
       const branch = (ev.payload.ref ?? '').replace('refs/heads/', '') || 'main';
       const sha = ev.payload.head?.slice(0, 7);
-      const msg = ev.payload.commits?.length
-        ? ev.payload.commits[0].message.split('\n')[0].slice(0, 72)
-        : `Pushed ${sha ? sha : 'commits'} to ${branch}`;
+      const firstLine = ev.payload.commits?.[0]?.message?.split('\n')[0];
+      const msg = firstLine ? firstLine.slice(0, 72) : `Pushed to ${branch}`;
       items.push({
         id: ev.id,
         icon: GitCommit,
@@ -123,14 +125,16 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
       });
     } else if (ev.type === 'PullRequestEvent' && ev.payload.pull_request) {
       const pr = ev.payload.pull_request;
+      const number = pr.number ?? ev.payload.number;
+      const verb = ev.payload.action === 'closed' ? (pr.merged ? 'Merged' : 'Closed') : 'Opened';
       items.push({
         id: ev.id,
         icon: GitPullRequest,
-        label: pr.title.slice(0, 72),
+        label: pr.title ? pr.title.slice(0, 72) : `${verb} pull request${number ? ` #${number}` : ''}`,
         repo: repoName,
         repoUrl,
         time: timeAgo(ev.created_at),
-        link: pr.html_url,
+        link: pr.html_url ?? (number ? `${repoUrl}/pull/${number}` : repoUrl),
       });
     } else if (ev.type === 'WatchEvent') {
       items.push({
@@ -148,13 +152,22 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
   return items;
 }
 
+// Unexpected API data should empty the list, not crash the page.
+function safeParse(events: GitHubEvent[]): FeedItem[] {
+  try {
+    return parseEvents(events);
+  } catch {
+    return [];
+  }
+}
+
 // ─── Cache ──────────────────────────────────────────────────────────────────────
 // GitHub allows 60 unauthenticated requests per hour per visitor and each load
 // uses 2, so results are cached in the browser for 30 minutes. If GitHub refuses
 // a request, older cached data is shown; with no cache, a link card is shown.
 
 const USER = 'h10khxn';
-const CACHE_KEY = 'gh-feed-v1';
+const CACHE_KEY = 'gh-feed-v2';
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
 interface FeedCache {
@@ -182,14 +195,16 @@ function trimEvents(events: GitHubEvent[]): GitHubEvent[] {
     repo: { name: repo.name, url: repo.url },
     created_at,
     payload: {
-      commits: payload.commits?.slice(-1).map(({ message, sha }) => ({ message, sha })),
+      commits: payload.commits?.slice(0, 1).map(({ message, sha }) => ({ message, sha })),
       ref: payload.ref,
       ref_type: payload.ref_type,
       head: payload.head,
+      number: payload.number,
       pull_request: payload.pull_request && {
         title: payload.pull_request.title,
         merged: payload.pull_request.merged,
         html_url: payload.pull_request.html_url,
+        number: payload.pull_request.number,
       },
       action: payload.action,
     },
@@ -269,7 +284,7 @@ export default function GitHubFeed() {
     if (!isFresh(readCache())) loadFeed();
   }, []);
 
-  const items = feed ? parseEvents(feed.events) : [];
+  const items = feed ? safeParse(feed.events) : [];
   const repos = feed ? feed.repos.slice(0, 3) : [];
   const langStats = feed ? computeLangStats(feed.repos) : [];
 

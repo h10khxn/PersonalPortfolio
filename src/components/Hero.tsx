@@ -150,7 +150,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-            <span className="text-emerald-400 text-xs font-mono tracking-wide">Available · Sep 2026</span>
+            <span className="text-emerald-400 text-xs font-mono tracking-wide">Software Engineering @ Ontario Tech · Class of 2028</span>
           </motion.div>
 
           {/* Name */}
@@ -235,9 +235,9 @@ export default function Hero() {
                 transition={{ duration: 0.7, delay: 0.15 }}
               >
                 <span className="text-white">Building </span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">intelligent systems</span>
-                <span className="text-white"> and modern </span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300">web experiences.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">LLM data pipelines</span>
+                <span className="text-white"> and testing the </span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300">systems that run the grid.</span>
               </motion.p>
 
               {/* Social icons + Download CV */}

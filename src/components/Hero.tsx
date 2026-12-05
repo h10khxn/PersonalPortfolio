@@ -4,7 +4,7 @@ import { Link as ScrollLink } from "react-scroll";
 import { Github, Linkedin, Mail, RotateCcw, Download } from "lucide-react";
 import { Container, buttonPrimary, buttonSecondary } from "./ui";
 
-const COMMAND = "extract bio.txt --schema Person";
+const COMMAND = "extract profile.txt --schema Person";
 
 const links = [
   { href: "https://github.com/h10khxn", label: "GitHub", icon: Github, external: true },
@@ -13,20 +13,20 @@ const links = [
 ];
 
 /*
- * The raw bio, split into plain text and the spans each field is pulled from.
+ * The source profile, split into plain text and the spans each field is pulled from.
  * Field n is extracted at phase n + 1; the final phase prints the validation.
  */
 const RAW: (string | { field: string; text: string })[] = [
-  { field: "name", text: "hamdan khan" },
-  ", software eng student at ",
-  { field: "school", text: "ontario tech (class of 2028)" },
-  ". currently a ",
-  { field: "role", text: "jr data analyst" },
+  { field: "name", text: "Hamdan Khan" },
+  " is a Software Engineering student at ",
+  { field: "school", text: "Ontario Tech University (Class of 2028)" },
+  ". He works as a ",
+  { field: "role", text: "Jr. Data Analyst" },
   " at the university, building ",
-  { field: "builds", text: "python data pipelines with llm extraction" },
-  ". before that: ",
-  { field: "previously", text: "scada testing at hydro one" },
-  ", 50+ transmission stations.",
+  { field: "builds", text: "Python data pipelines that use LLMs to extract structured data" },
+  ". Previously, he completed a ",
+  { field: "previously", text: "co-op at Hydro One, testing SCADA systems" },
+  " across 50+ transmission stations.",
 ];
 
 const FIELDS: { key: string; value: string }[] = [
@@ -34,12 +34,12 @@ const FIELDS: { key: string; value: string }[] = [
   { key: "school", value: '"Ontario Tech University, 2028"' },
   { key: "role", value: '"Jr. Data Analyst"' },
   { key: "builds", value: '["data pipelines", "LLM extraction"]' },
-  { key: "previously", value: '"SCADA testing, Hydro One"' },
+  { key: "previously", value: '"SCADA testing co-op, Hydro One"' },
 ];
 
 const DONE = FIELDS.length + 1;
 
-/** Raw bio on top, terminal underneath; both driven by the same phase. */
+/** Source profile on top, terminal underneath; both driven by the same phase. */
 function Extraction() {
   const reduce = useReducedMotion();
   const [typed, setTyped] = useState("");
@@ -80,11 +80,11 @@ function Extraction() {
   return (
     <figure
       className="w-full max-w-[34rem] overflow-hidden rounded-[3px] border border-ink/20 bg-plate shadow-[0_24px_60px_-30px_rgba(0,0,0,0.6)]"
-      aria-label="Animation: a short bio is parsed into a structured record with five fields."
+      aria-label="Animation: a short profile is parsed into a structured record with five fields."
     >
       {/* Source document */}
       <div aria-hidden="true" className="border-b border-ink/15 px-5 pb-5 pt-4">
-        <p className="mb-2 font-condensed text-[13px] text-steel-light">bio.txt</p>
+        <p className="mb-2 font-condensed text-[13px] text-steel-light">profile.txt</p>
         <p className="text-[15px] leading-[1.75] text-steel">
           {RAW.map((part, i) =>
             typeof part === "string" ? (
@@ -202,11 +202,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Start of the process line: the source feeding stage 01 */}
-        <div aria-hidden="true" className="relative h-20 sm:h-24">
-          <span className="absolute left-0 top-0 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-ink bg-panel" />
-          <span className="absolute bottom-0 left-0 top-3 w-[2px] -translate-x-1/2 bg-ink/15" />
-        </div>
       </Container>
     </div>
   );

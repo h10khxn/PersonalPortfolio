@@ -277,35 +277,6 @@ body, html {
   opacity: 1;
 }
 
-.tech-swiper::before,
-.tech-swiper::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 100px;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.tech-swiper::before {
-  left: 0;
-  background: linear-gradient(to right,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.8) 50%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-
-.tech-swiper::after {
-  right: 0;
-  background: linear-gradient(to left,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.8) 50%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-
 @keyframes gradient-x {
   0%, 100% { background-position: 0% 50%; }
   50%       { background-position: 100% 50%; }

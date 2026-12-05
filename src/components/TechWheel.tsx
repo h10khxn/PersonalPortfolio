@@ -3,6 +3,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
+import { Container } from './ui';
 
 const technologies = [
   { name: "Java",       logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original-wordmark.svg" },
@@ -30,15 +31,15 @@ const TechWheel: React.FC = () => {
   const swiperRef = useRef<SwiperType>();
 
   return (
-    <div>
-      <section className="py-10">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="relative max-w-7xl mx-auto">
-            {/* Edge fades */}
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#050507] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#050507] to-transparent z-10 pointer-events-none" />
+    <div className="pb-20 sm:pb-24">
+      <Container>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Tools I use often</p>
+          <div className="relative">
+            {/* Edge fades in the section's own colour */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#111113] to-transparent sm:w-24" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#111113] to-transparent sm:w-24" />
 
-            <div className="overflow-hidden px-0">
+            <div className="overflow-hidden">
               <Swiper
                 modules={[Autoplay, FreeMode]}
                 spaceBetween={40}
@@ -55,24 +56,24 @@ const TechWheel: React.FC = () => {
                   pauseOnMouseEnter: false,
                 }}
                 breakpoints={{
-                  320:  { slidesPerView: 2, spaceBetween: 20 },
-                  640:  { slidesPerView: 3, spaceBetween: 30 },
-                  1024: { slidesPerView: 4, spaceBetween: 40 },
+                  320:  { slidesPerView: 3, spaceBetween: 16 },
+                  640:  { slidesPerView: 5, spaceBetween: 24 },
+                  1024: { slidesPerView: 7, spaceBetween: 32 },
                 }}
                 onSwiper={(swiper) => { swiperRef.current = swiper; }}
                 className="tech-swiper"
               >
                 {technologies.map((tech, index) => (
                   <SwiperSlide key={`${tech.name}-${index}`}>
-                    <div className="flex flex-col items-center gap-4 py-6 px-4">
+                    <div className="flex flex-col items-center gap-3 px-4 py-5">
                       <img
                         src={tech.logo}
-                        alt={`${tech.name} logo`}
-                        className="w-24 h-24 md:w-32 md:h-32 object-contain filter drop-shadow-lg"
+                        alt=""
+                        className="h-10 w-10 object-contain opacity-80 md:h-12 md:w-12"
                         loading="lazy"
                         draggable="false"
                       />
-                      <span className="text-xs md:text-sm font-medium text-gray-300 tracking-wide">
+                      <span className="text-xs text-zinc-400">
                         {tech.name}
                       </span>
                     </div>
@@ -81,8 +82,7 @@ const TechWheel: React.FC = () => {
               </Swiper>
             </div>
           </div>
-        </div>
-      </section>
+      </Container>
     </div>
   );
 };

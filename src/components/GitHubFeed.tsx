@@ -206,31 +206,38 @@ export default function GitHubFeed() {
   const [error, setError] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string>('');
 
-  const fetchAll = async () => {
+  // Fetches the feed and updates state from promise callbacks only, so it can
+  // run from the mount effect without a synchronous setState.
+  const loadFeed = () =>
+    Promise.all([
+      fetch('https://api.github.com/users/h10khxn/events/public?per_page=30'),
+      fetch('https://api.github.com/users/h10khxn/repos?sort=pushed&per_page=20'),
+    ])
+      .then(([evRes, repoRes]) => {
+        if (!evRes.ok || !repoRes.ok) throw new Error();
+        return Promise.all([
+          evRes.json() as Promise<GitHubEvent[]>,
+          repoRes.json() as Promise<GitHubRepo[]>,
+        ]);
+      })
+      .then(([events, repoData]) => {
+        setItems(parseEvents(events));
+        setRepos(repoData.slice(0, 3));
+        setLangStats(computeLangStats(repoData));
+        setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      })
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+
+  // Manual refresh: show the loading state, then reload.
+  const fetchAll = () => {
     setLoading(true);
     setError(false);
-    try {
-      const [evRes, repoRes] = await Promise.all([
-        fetch('https://api.github.com/users/h10khxn/events/public?per_page=30'),
-        fetch('https://api.github.com/users/h10khxn/repos?sort=pushed&per_page=20'),
-      ]);
-      if (!evRes.ok || !repoRes.ok) throw new Error();
-      const [events, repoData] = await Promise.all([
-        evRes.json() as Promise<GitHubEvent[]>,
-        repoRes.json() as Promise<GitHubRepo[]>,
-      ]);
-      setItems(parseEvents(events));
-      setRepos(repoData.slice(0, 3));
-      setLangStats(computeLangStats(repoData));
-      setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
+    loadFeed();
   };
 
-  useEffect(() => { fetchAll(); }, []);
+  // Initial state is already loading=true / error=false.
+  useEffect(() => { loadFeed(); }, []);
 
   if (error && !loading) return null;
 

@@ -291,7 +291,7 @@ export default function GitHubFeed() {
           <ProfileLink />
         </Reveal>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
           {/* Recent events */}
           <Reveal className={`${cardClass} overflow-hidden`}>
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">

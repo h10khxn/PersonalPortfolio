@@ -21,11 +21,9 @@ export default function Contact() {
         <div>
           <a
             href={`mailto:${EMAIL}`}
-            className="font-expanded text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-process underline decoration-2 underline-offset-[6px] transition-colors hover:text-process-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-process sm:text-[2.4rem]"
+            className="whitespace-nowrap text-[1.15rem] font-bold tracking-[-0.01em] text-process underline decoration-2 underline-offset-[6px] transition-colors hover:text-process-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-process sm:text-[1.75rem] lg:text-[1.9rem]"
           >
-            {/* Wrap only after the @, never mid-word */}
-            {EMAIL.split('@')[0]}@<wbr />
-            {EMAIL.split('@')[1]}
+            {EMAIL}
           </a>
           <p className="mt-4 text-[15px] text-steel">Email is the fastest way to reach me.</p>
         </div>

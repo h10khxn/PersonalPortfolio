@@ -1,7 +1,7 @@
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { Calendar, ArrowLeft, ArrowRight, Globe, Github, Briefcase } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Globe, Github } from 'lucide-react';
+import { Container, SectionBody, SectionHeader, Reveal, Tag, cardClass } from './ui';
 
 interface Project {
   id: number;
@@ -117,12 +117,20 @@ const projects: Project[] = [
   },
 ];
 
-// Small pill for unfinished work (e.g. "Exploration", "In progress")
+// Small label for unfinished work (e.g. "Exploration", "In progress")
 const StatusBadge = ({ status }: { status: string }) => (
-  <span className="px-2 py-0.5 text-[10px] sm:text-xs uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
+  <span className="rounded-md border border-amber-400/30 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-amber-300">
     {status}
   </span>
 );
+
+const Meta = ({ project }: { project: Project }) =>
+  project.date || project.status ? (
+    <div className="mb-2 flex items-center gap-2 text-xs text-zinc-500">
+      {project.date && <span>{project.date}</span>}
+      {project.status && <StatusBadge status={project.status} />}
+    </div>
+  ) : null;
 
 // ─── Project Card ────────────────────────────────────────────────────────────
 
@@ -141,80 +149,55 @@ const ProjectCard = ({ project, featured, index }: {
     : '';
 
   return (
-    <motion.div
-      className={placement}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.45, delay: Math.min(index, 4) * 0.06 }}
-    >
+    <Reveal className={placement} delay={Math.min(index, 4) * 0.04}>
       <Link
         to={`/project/${project.id}`}
-        className={`group h-full flex flex-col rounded-2xl overflow-hidden border bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
-          featured
-            ? 'md:flex-row border-teal-500/25 hover:border-teal-400/50 hover:shadow-[0_8px_40px_-12px_rgba(20,184,166,0.35)]'
-            : 'border-white/10 hover:border-teal-500/40'
+        className={`group flex h-full flex-col overflow-hidden ${cardClass} transition-colors duration-200 hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
+          featured ? 'md:flex-row' : ''
         }`}
       >
-        <div className={`relative overflow-hidden flex-shrink-0 ${featured ? 'aspect-video md:aspect-auto md:w-1/2 md:min-h-[260px]' : 'aspect-video'}`}>
+        <div className={`relative flex-shrink-0 overflow-hidden border-white/10 bg-zinc-900 ${featured ? 'aspect-video border-b md:aspect-auto md:min-h-[260px] md:w-1/2 md:border-b-0 md:border-r' : 'aspect-video border-b'}`}>
           <img
             src={project.image}
             alt=""
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity duration-200 group-hover:opacity-100"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-          {featured && (
-            <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-black/60 text-teal-300 border border-teal-500/30 backdrop-blur-sm">
-              Featured
-            </span>
-          )}
         </div>
 
-        <div className={`flex flex-col flex-1 ${featured ? 'p-5 sm:p-7' : 'p-5'}`}>
-          {(project.date || project.status) && (
-            <div className="flex items-center gap-2 text-teal-400 mb-2">
-              {project.date && (
-                <>
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span className="text-xs">{project.date}</span>
-                </>
-              )}
-              {project.status && <StatusBadge status={project.status} />}
-            </div>
+        <div className={`flex flex-1 flex-col ${featured ? 'p-6 sm:p-7' : 'p-5'}`}>
+          {featured && (
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-400">Featured</p>
           )}
-          <h3 className={`font-bold text-white leading-snug mb-2 group-hover:text-teal-300 transition-colors ${featured ? 'text-xl sm:text-2xl' : 'text-lg'}`}>
+          <Meta project={project} />
+          <h3 className={`font-semibold leading-snug text-white ${featured ? 'text-xl sm:text-2xl' : 'text-lg'}`}>
             {project.title}
           </h3>
-          <p className={`text-gray-400 text-sm leading-relaxed mb-4 ${featured ? 'line-clamp-3' : 'line-clamp-2'}`}>
+          <p className={`mt-2 mb-5 text-sm leading-relaxed text-zinc-400 ${featured ? 'line-clamp-3' : 'line-clamp-2'}`}>
             {project.summary}
           </p>
           <div className="mt-auto flex flex-wrap items-center gap-1.5">
             {project.tech.slice(0, techLimit).map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 text-xs rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20"
-              >
-                {tech}
-              </span>
+              <Tag key={tech}>{tech}</Tag>
             ))}
             {project.tech.length > techLimit && (
-              <span className="px-2.5 py-1 text-xs rounded-full text-gray-400 border border-white/10">
-                +{project.tech.length - techLimit}
-              </span>
+              <span className="text-xs text-zinc-500">+{project.tech.length - techLimit}</span>
             )}
           </div>
-          <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-teal-400 font-medium">
+          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors group-hover:text-teal-400">
             View details
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </Link>
-    </motion.div>
+    </Reveal>
   );
 };
 
 // ─── Main Component ──────────────────────────────────────────────────────────
+
+const linkButton =
+  'inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400';
 
 export default function ProjectsAndDetails() {
   const { id } = useParams<{ id: string }>();
@@ -231,142 +214,73 @@ export default function ProjectsAndDetails() {
   // ── Detail view ────────────────────────────────────────────────────────────
   if (project) {
     return (
-      <motion.section
-        className="min-h-screen overflow-y-auto bg-black"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      >
-        <div className="max-w-4xl mx-auto px-4 py-20">
-          <motion.button
+      <div className="min-h-screen py-20 sm:py-24">
+        <Container className="max-w-3xl">
+          <button
             onClick={() => navigate('/')}
-            className="flex items-center gap-2 text-teal-400 mb-8 group"
-            whileHover={{ x: -4 }}
+            className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white focus:outline-none focus-visible:underline"
           >
-            <ArrowLeft className="w-5 h-5" />
-            <span className="group-hover:underline text-sm">Back to Projects</span>
-          </motion.button>
+            <ArrowLeft className="h-4 w-4" />
+            Back to projects
+          </button>
 
-          <motion.div
-            className="bg-gray-900/60 backdrop-blur-xl rounded-2xl overflow-hidden shadow-2xl border border-white/10"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            <div className="relative aspect-video group overflow-hidden rounded-t-2xl">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent" />
-            </div>
-
-            <div className="p-6 sm:p-8">
-              {(project.date || project.status) && (
-                <div className="flex items-center gap-2 text-teal-400 mb-4">
-                  {project.date && (
-                    <>
-                      <Calendar className="w-4 h-4" />
-                      <span className="text-sm">{project.date}</span>
-                    </>
-                  )}
-                  {project.status && <StatusBadge status={project.status} />}
-                </div>
-              )}
-              <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-300 mb-4">
-                {project.title}
-              </h2>
-              <p className="text-gray-300 mb-8 leading-relaxed">{project.description}</p>
-
-              <div className="flex flex-wrap gap-2 mb-8">
-                {project.tech.map((tech, i) => (
-                  <motion.span
-                    key={i}
-                    className="px-3 py-1 text-sm bg-teal-500/15 text-teal-300 rounded-full border border-teal-500/20"
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    {tech}
-                  </motion.span>
-                ))}
+          <Reveal>
+            <div className={`overflow-hidden ${cardClass}`}>
+              <div className="aspect-video border-b border-white/10 bg-zinc-900">
+                <img src={project.image} alt="" className="h-full w-full object-cover" />
               </div>
 
-              {project.links && (
-                <div className="flex gap-3 flex-wrap">
-                  {project.links.live && (
-                    <motion.a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-teal-500/15 text-teal-300 rounded-lg border border-teal-500/20 hover:bg-teal-500/25 transition-colors text-sm"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Globe className="w-4 h-4" />
-                      Live Demo
-                    </motion.a>
-                  )}
-                  {project.links.github && (
-                    <motion.a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-teal-500/15 text-teal-300 rounded-lg border border-teal-500/20 hover:bg-teal-500/25 transition-colors text-sm"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Github className="w-4 h-4" />
-                      View Code
-                    </motion.a>
-                  )}
+              <div className="p-6 sm:p-8">
+                <Meta project={project} />
+                <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  {project.title}
+                </h2>
+                <p className="mt-4 leading-relaxed text-zinc-400">{project.description}</p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {project.tech.map((tech) => (
+                    <Tag key={tech}>{tech}</Tag>
+                  ))}
                 </div>
-              )}
+
+                {project.links && (
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {project.links.live && (
+                      <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={linkButton}>
+                        <Globe className="h-4 w-4" />
+                        Live site
+                      </a>
+                    )}
+                    {project.links.github && (
+                      <a href={project.links.github} target="_blank" rel="noopener noreferrer" className={linkButton}>
+                        <Github className="h-4 w-4" />
+                        View code
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
-          </motion.div>
-        </div>
-      </motion.section>
+          </Reveal>
+        </Container>
+      </div>
     );
   }
 
   // ── Grid view ──────────────────────────────────────────────────────────────
   return (
-    <section className="relative overflow-hidden">
-      <div className="relative z-20 px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-        <div className="max-w-6xl mx-auto">
-
-          {/* Section header */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
-            className="text-center mb-12 sm:mb-14"
-          >
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <Briefcase className="w-7 h-7 text-teal-400" />
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-cyan-300 to-teal-500">
-                PROJECTS
-              </h2>
-            </div>
-            <div className="h-px w-24 mx-auto rounded-full bg-gradient-to-r from-teal-400 to-cyan-400 mb-5" />
-            <p className="text-gray-400 text-base max-w-xl mx-auto">
-              A selection of things I've built. Open any card for the full write-up.
-            </p>
-          </motion.div>
-
-          {/* Card grid: featured cards span two columns from the sm breakpoint up */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 grid-flow-row-dense">
-            {projects.map((p, i) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                index={i}
-                featured={FEATURED_IDS.includes(p.id)}
-              />
-            ))}
-          </div>
-        </div>
+    <SectionBody>
+      <SectionHeader
+        eyebrow="Projects"
+        title="Things I've built"
+        description="Open any card for the full write-up."
+      />
+      {/* Featured cards span two columns from the sm breakpoint up */}
+      <div className="grid grid-flow-row-dense grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        {projects.map((p, i) => (
+          <ProjectCard key={p.id} project={p} index={i} featured={FEATURED_IDS.includes(p.id)} />
+        ))}
       </div>
-    </section>
+    </SectionBody>
   );
 }

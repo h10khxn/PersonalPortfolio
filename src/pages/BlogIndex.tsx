@@ -5,7 +5,7 @@ import { posts } from '../data/posts';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  return new Date(d).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 export default function BlogIndex() {
@@ -16,13 +16,13 @@ export default function BlogIndex() {
   });
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white">
+    <div className="min-h-screen bg-[#0a0a0b] text-white">
       <div className="max-w-2xl mx-auto px-6 py-16">
 
         {/* Back link */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors mb-14 group"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-300 transition-colors mb-14 group"
         >
           <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
           hamdankhan.dev
@@ -36,7 +36,7 @@ export default function BlogIndex() {
           className="mb-14"
         >
           <h1 className="text-3xl font-bold text-white mb-2">Writing</h1>
-          <p className="text-gray-500 text-sm">
+          <p className="text-zinc-500 text-sm">
             Notes on engineering, systems, and things I've built.
           </p>
         </motion.div>
@@ -52,7 +52,7 @@ export default function BlogIndex() {
             >
               <Link
                 to={`/blog/${post.slug}`}
-                className="group block py-8 border-t border-white/6 hover:border-white/10 transition-colors"
+                className="group block py-8 border-t border-white/[0.06] hover:border-white/10 transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
@@ -66,20 +66,20 @@ export default function BlogIndex() {
                     </div>
 
                     {/* Title */}
-                    <h2 className="text-lg font-semibold text-gray-100 group-hover:text-white transition-colors mb-2 leading-snug">
+                    <h2 className="text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors mb-2 leading-snug">
                       {post.title}
                     </h2>
 
                     {/* Excerpt */}
-                    <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
+                    <p className="text-sm text-zinc-500 leading-relaxed line-clamp-2">
                       {post.excerpt}
                     </p>
 
                     {/* Meta */}
                     <div className="flex items-center gap-3 mt-4">
-                      <span className="text-xs text-gray-600">{formatDate(post.date)}</span>
-                      <span className="text-gray-700">·</span>
-                      <span className="flex items-center gap-1 text-xs text-gray-600">
+                      <span className="text-xs text-zinc-600">{formatDate(post.date)}</span>
+                      <span className="text-zinc-700">·</span>
+                      <span className="flex items-center gap-1 text-xs text-zinc-600">
                         <Clock size={11} />
                         {post.readTime} min read
                       </span>
@@ -88,7 +88,7 @@ export default function BlogIndex() {
 
                   <ArrowRight
                     size={16}
-                    className="text-gray-700 group-hover:text-gray-400 group-hover:translate-x-0.5 transition-all flex-shrink-0 mt-1"
+                    className="text-zinc-700 group-hover:text-zinc-400 group-hover:translate-x-0.5 transition-all flex-shrink-0 mt-1"
                   />
                 </div>
               </Link>
@@ -96,7 +96,7 @@ export default function BlogIndex() {
           ))}
 
           {/* End rule */}
-          <div className="border-t border-white/6" />
+          <div className="border-t border-white/[0.06]" />
         </div>
 
       </div>

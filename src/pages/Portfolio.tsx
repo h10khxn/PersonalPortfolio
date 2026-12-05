@@ -23,7 +23,7 @@ export default function Portfolio() {
       <section id="projects" className="surface-base"><ProjectsAndDetails /></section>
       <section id="skills" className="surface-alt">
         <Skills />
-        <Suspense fallback={<div className="h-40" />}><TechWheel /></Suspense>
+        <Suspense fallback={<div className="h-56 sm:h-60" />}><TechWheel /></Suspense>
       </section>
       <section id="certifications" className="surface-base"><Certifications /></section>
       <section id="blog" className="surface-alt"><BlogTeaser /></section>

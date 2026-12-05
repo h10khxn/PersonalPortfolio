@@ -137,12 +137,12 @@ const Meta = ({ project }: { project: Project }) =>
 
 /** Photos are toned to the process blue so stock images and screenshots read as one set. */
 const ToneImage = ({ src, className = '' }: { src: string; className?: string }) => (
-  <div className={`relative overflow-hidden bg-process ${className}`}>
+  <div className={`relative overflow-hidden bg-process-deep ${className}`}>
     <img
       src={src}
       alt=""
       loading="lazy"
-      className="absolute inset-0 h-full w-full object-cover opacity-90 mix-blend-multiply contrast-125 grayscale transition-[filter] duration-300 group-hover:grayscale-0"
+      className="absolute inset-0 h-full w-full object-cover opacity-80 mix-blend-luminosity contrast-110 grayscale transition-[filter] duration-300 group-hover:grayscale-0"
     />
   </div>
 );

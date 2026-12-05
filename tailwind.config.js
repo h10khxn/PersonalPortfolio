@@ -1,17 +1,18 @@
 /** @type {import('tailwindcss').Config} */
-// Palette follows high-performance HMI practice (ISA-101): a calm grey
-// panel, dark ink for text, and colour only where it means something.
+// Palette follows high-performance HMI practice (ISA-101), dark variant: a
+// calm slate panel, light text, and colour only where it means something.
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        panel: '#E2E4DF', // page background
-        plate: '#F1F2EE', // raised surfaces (faceplates)
-        ink: '#192024', // primary text and strong lines
-        steel: { DEFAULT: '#4D575D', light: '#566066' }, // secondary / tertiary text
-        process: { DEFAULT: '#1C4F94', dark: '#153D73' }, // flow, links and actions
-        alarm: { DEFAULT: '#D99A00', text: '#7A5300' }, // unfinished work only
+        panel: '#1F2428', // page background
+        plate: '#272D32', // raised surfaces (faceplates)
+        well: '#15191C', // recessed: the hero terminal
+        ink: '#E8EAE6', // primary text and strong lines
+        steel: { DEFAULT: '#A7B0B6', light: '#8E989E' }, // secondary / tertiary text
+        process: { DEFAULT: '#7FAEF0', dark: '#9CC1F5', deep: '#2B4F80' }, // flow, links and actions
+        alarm: { DEFAULT: '#E9B949', text: '#E9B949' }, // unfinished work only
       },
       fontFamily: {
         sans: ['Archivo', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],

@@ -70,7 +70,7 @@ const TechWheel: React.FC = () => {
                       <img
                         src={tech.logo}
                         alt=""
-                        className="h-10 w-10 object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-12 md:w-12"
+                        className="h-10 w-10 object-contain opacity-80 transition-opacity duration-300 hover:opacity-100 md:h-12 md:w-12"
                         loading="lazy"
                         draggable="false"
                       />

@@ -395,7 +395,7 @@ export default function GitHubFeed() {
                           <span className="flex-shrink-0 text-xs text-zinc-500">{timeAgo(repo.pushed_at)}</span>
                         </span>
                         {repo.description && (
-                          <span className="mt-1 block line-clamp-1 text-xs text-zinc-500">{repo.description}</span>
+                          <span className="mt-1 line-clamp-1 text-xs text-zinc-500">{repo.description}</span>
                         )}
                       </a>
                     </li>

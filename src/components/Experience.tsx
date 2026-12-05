@@ -1,81 +1,20 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Building2, Calendar, MapPin, Activity, Zap, Shield, Briefcase } from 'lucide-react';
+import { Building2, Calendar, MapPin, Activity, Zap, Shield, Briefcase, Database, BrainCircuit } from 'lucide-react';
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 // Add new roles here — the timeline renders them automatically.
 
 const experiences = [
   {
-    id: 'hydro-one',
-    company: 'Hydro One Networks Inc.',
-    role: 'Protection, Control & Automation Engineering',
-    type: 'Co-op',
-    period: 'Sep 2025 – Aug 2026',
-    duration: '1 Year',
-    location: 'Ontario, Canada',
+    id: 'ontario-tech',
+    company: 'Ontario Tech University · Office of the President',
+    role: 'Jr. Data Analyst',
+    type: 'University work program',
+    period: 'Sep 2026 – Apr 2027',
+    duration: '8 Months',
+    location: 'Oshawa, ON',
     current: true,
-    dotColor: '#f59e0b',
-    accentText: 'text-amber-400',
-    accentBg: 'bg-amber-500/10',
-    accentBorder: 'border-amber-500/20',
-    accentGlow: 'rgba(245,158,11,0.18)',
-    groups: [
-      {
-        name: 'QA Testing',
-        icon: Activity,
-        iconBg: 'bg-amber-500/15',
-        iconText: 'text-amber-400',
-        bullet: 'bg-amber-400',
-        items: [
-          'Designed and executed end-to-end integration tests to validate real-time data flow between distributed embedded endpoints and centralized backend reporting systems used by control room operations.',
-          'Simulated structured input events to verify correct data ingestion, processing, and state propagation across live monitoring infrastructure.',
-          'Performed integration and regression testing on real-time telemetry pipelines to ensure accurate alarm reporting, state synchronization, and operational reliability.',
-        ],
-      },
-      {
-        name: 'Firmware Development',
-        icon: Zap,
-        iconBg: 'bg-orange-500/15',
-        iconText: 'text-orange-400',
-        bullet: 'bg-orange-400',
-        items: [
-          'Developed, configured, and deployed firmware logic on embedded devices responsible for generating inputs, aggregating station-level signals, and reporting alarm/fault states to centralized systems.',
-          'Ensured firmware-level data formatting and signal mapping aligned with backend ingestion requirements, maintaining consistency across distributed system components.',
-        ],
-      },
-      {
-        name: 'Systems Reliability',
-        icon: Shield,
-        iconBg: 'bg-cyan-500/15',
-        iconText: 'text-cyan-400',
-        bullet: 'bg-cyan-400',
-        items: [
-          'Validated bidirectional communication interfaces between control systems and field devices, ensuring reliable command dispatch and telemetry feedback.',
-          'Diagnosed cross-layer communication failures by tracing data flow across firmware logic, network transmission, and backend processing services.',
-          'Supported high-availability operational dashboards by validating telemetry integrity and ensuring timely propagation of critical system events.',
-        ],
-      },
-    ],
-    stack: [
-      'Distributed Systems',
-      'Systems Integration',
-      'Real-time Pipelines',
-      'Integration Testing',
-      'Regression Testing',
-      'Embedded Software',
-    ],
-  },
-  // ── Add future roles below this line ─────────────────────────────────────
-  {
-    id: 'wouessi-digital',
-    company: 'Wouessi Digital',
-    role: 'Software Engineer',
-    type: 'Contract',
-    period: 'Mar 2025 – Apr 2025',
-    duration: '2 Months',
-    location: 'Ontario, Canada',
-    current: false,
     dotColor: '#14b8a6',
     accentText: 'text-teal-400',
     accentBg: 'bg-teal-500/10',
@@ -83,37 +22,148 @@ const experiences = [
     accentGlow: 'rgba(20,184,166,0.18)',
     groups: [
       {
-        name: 'Backend Development',
-        icon: Activity,
+        name: 'Data Pipeline',
+        icon: Database,
         iconBg: 'bg-teal-500/15',
         iconText: 'text-teal-400',
         bullet: 'bg-teal-400',
         items: [
-          'Built a TypeScript/Node.js backend service to extract, normalize, and process 7,000+ federal IT procurement contracts for competitive benchmarking and spend analysis.',
-          'Designed and implemented REST APIs to expose structured contract data to downstream analytics pipelines and internal dashboard integrations.',
-          'Optimized document parsing and metadata filtering logic to ensure accurate, scalable insight generation across large procurement datasets.',
+          'Sole developer of a daily Python pipeline that discovers job postings from multiple job sites and Wayback Machine archives, then deduplicates, validates and loads 2,300+ postings into a SQLite relational database.',
+          'Isolated pipeline stages so one failure does not stop the rest, with run logs, data-quality checks (schema conformance, foreign-key integrity, daily size guard), a locked production runner, and robots.txt compliance and backoff for every scraper.',
         ],
       },
       {
-        name: 'CI/CD & Infrastructure',
-        icon: Zap,
+        name: 'LLM Extraction',
+        icon: BrainCircuit,
         iconBg: 'bg-cyan-500/15',
         iconText: 'text-cyan-400',
         bullet: 'bg-cyan-400',
         items: [
-          'Engineered a Jenkins CI/CD pipeline to automate dependency installation, linting, unit testing, Docker image builds, and Kubernetes deployments.',
-          'Containerized the backend service using Docker and configured Kubernetes manifests for reliable, repeatable deployment across environments.',
+          'Integrated the Anthropic Claude Batch API with prompt engineering and Pydantic schema-validated structured outputs to extract 25,000+ competency records, cutting cost with batching, prompt caching and per-run cost caps.',
+          'Normalized competencies into ~80 skill themes and added NOC 2021 occupation tagging.',
+          'Caught an LLM contamination bug where a worked example in my own prompt was echoed into about 30 unrelated outputs; traced the root cause and added an automated contamination check, a prompt-safety lint and a human review queue.',
         ],
       },
       {
-        name: 'Data Processing',
+        name: 'Dashboard & Quality',
         icon: Shield,
         iconBg: 'bg-indigo-500/15',
         iconText: 'text-indigo-400',
         bullet: 'bg-indigo-400',
         items: [
-          'Designed parsing and filtering pipelines to clean and structure raw contract metadata, enabling consistent downstream consumption by reporting tools.',
-          'Ensured data integrity and traceability across ingestion, transformation, and API exposure layers to support reliable benchmarking outputs.',
+          'Built a read-only Streamlit dashboard (skill demand, geography, employers) and a Transition Matcher that shows workers from adjacent sectors, including military/CAF, which skills they already have and which nuclear-specific gaps remain.',
+          'Wrote a fixtures-only pytest regression suite and GitHub Actions CI with coverage on every push and pull request; worked in feature branches with tests first and code review.',
+          'Gathered requirements from non-technical stakeholders, presented the dashboard to the university President, and wrote schema and operating docs for the hand-off to university IT.',
+          'Now collecting data (Statistics Canada, student award data) for a model that predicts Ontario Tech’s next Maclean’s ranking.',
+        ],
+      },
+    ],
+    stack: [
+      'Python',
+      'Claude API',
+      'Pydantic',
+      'SQLite',
+      'Streamlit',
+      'pytest',
+      'GitHub Actions',
+    ],
+  },
+  {
+    id: 'hydro-one',
+    company: 'Hydro One Networks Inc.',
+    role: 'Protection, Control & Automation Co-op',
+    type: 'Co-op',
+    period: 'Sep 2025 – Aug 2026',
+    duration: '1 Year',
+    location: 'Ontario, Canada',
+    current: false,
+    dotColor: '#f59e0b',
+    accentText: 'text-amber-400',
+    accentBg: 'bg-amber-500/10',
+    accentBorder: 'border-amber-500/20',
+    accentGlow: 'rgba(245,158,11,0.18)',
+    groups: [
+      {
+        name: 'SCADA Testing & Leadership',
+        icon: Activity,
+        iconBg: 'bg-amber-500/15',
+        iconText: 'text-amber-400',
+        bullet: 'bg-amber-400',
+        items: [
+          'Appointed Senior Co-op to lead the Point Verification team: directed field commissioning, site scheduling and resource allocation, and owned team deliverables in weekly sprint meetings.',
+          'Tested SCADA/HMI alarms, controls and telemetry end to end across 50+ transmission stations, simulating values at field devices or through the gateway web HMI and verifying they reached ADMS and EMS cleanly.',
+          'Onboarded and trained new co-ops and new graduates on point verification, safety protocols and protocol troubleshooting.',
+        ],
+      },
+      {
+        name: 'RTU & Gateway Programming',
+        icon: Zap,
+        iconBg: 'bg-orange-500/15',
+        iconText: 'text-orange-400',
+        bullet: 'bg-orange-400',
+        items: [
+          'Programmed GE D20 and D25 RTUs with senior engineer support: firmware control logic, I/O point mapping and state-machine interlocking for breakers, transformers and station auxiliary systems.',
+          'Set up "best-of" logic on Eaton SMP gateways to select between redundant A and B protection relays from different vendors, so SCADA never lost values.',
+          'Executed firmware deployments and dual-system regression tests across live and backup databases.',
+        ],
+      },
+      {
+        name: 'Networking & Standards',
+        icon: Shield,
+        iconBg: 'bg-cyan-500/15',
+        iconText: 'text-cyan-400',
+        bullet: 'bg-cyan-400',
+        items: [
+          'Configured TCP/IP and UDP links for DNP3 and IEC 61850, and diagnosed issues with Linux CLI tools and event logs; tested and troubleshot SEL and Siemens protective relays.',
+          'Wrote functional specifications, produced and reviewed schematics, control logic diagrams and SOPs, and audited documentation to NERC CIP, NPCC and IESO standards.',
+        ],
+      },
+    ],
+    stack: [
+      'SCADA / HMI',
+      'GE D20 / D25 RTUs',
+      'Eaton SMP',
+      'DNP3',
+      'IEC 61850',
+      'Linux',
+      'NERC CIP',
+    ],
+  },
+  {
+    id: 'wouessi-digital',
+    company: 'Wouessi Digital',
+    role: 'Software Engineer Intern',
+    type: 'Internship',
+    period: 'Mar 2025 – Apr 2025',
+    duration: '2 Months',
+    location: 'Toronto, ON',
+    current: false,
+    dotColor: '#6366f1',
+    accentText: 'text-indigo-400',
+    accentBg: 'bg-indigo-500/10',
+    accentBorder: 'border-indigo-500/20',
+    accentGlow: 'rgba(99,102,241,0.18)',
+    groups: [
+      {
+        name: 'Data Pipelines',
+        icon: Activity,
+        iconBg: 'bg-indigo-500/15',
+        iconText: 'text-indigo-400',
+        bullet: 'bg-indigo-400',
+        items: [
+          'Built TypeScript and Node.js data pipelines that extracted, cleaned and structured 7,000+ federal IT procurement records.',
+          'Served the structured data to front-end dashboards through REST APIs.',
+        ],
+      },
+      {
+        name: 'CI/CD',
+        icon: Zap,
+        iconBg: 'bg-cyan-500/15',
+        iconText: 'text-cyan-400',
+        bullet: 'bg-cyan-400',
+        items: [
+          'Automated testing, linting and Docker builds in a Jenkins CI/CD pipeline with Kubernetes deployments.',
+          'Tracked work in Jira.',
         ],
       },
     ],
@@ -125,7 +175,7 @@ const experiences = [
       'Docker',
       'Kubernetes',
     ],
-  }
+  },
 ];
 
 // ─── Component ─────────────────────────────────────────────────────────────────
@@ -175,7 +225,7 @@ export default function Experience() {
             </div>
             <div className="h-px w-24 mx-auto rounded-full bg-gradient-to-r from-amber-400 to-orange-400 mb-5" />
             <p className="text-gray-500 text-base max-w-xl mx-auto">
-              Industry experience applying software and systems engineering at scale
+              Data engineering, LLM pipelines and power-grid control systems
             </p>
           </motion.div>
 

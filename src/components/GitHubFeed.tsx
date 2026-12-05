@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Github, GitCommit, GitBranch, GitPullRequest, Star, ExternalLink, RefreshCw, BookOpen, type LucideIcon } from 'lucide-react';
-import { SectionBody, SectionHeader, Reveal, cardClass } from './ui';
+import { Stage, Reveal, cardClass } from './ui';
 
 // ─── Types ──────────────────────────────────────────────────────────────────────
 
@@ -224,8 +224,8 @@ function Skeleton({ rows }: { rows: number }) {
     <div className="space-y-3 p-5">
       {[...Array(rows)].map((_, i) => (
         <div key={i} className="space-y-2">
-          <div className="h-3 w-3/4 animate-pulse rounded bg-white/5" />
-          <div className="h-2.5 w-1/3 animate-pulse rounded bg-white/5" />
+          <div className="h-3 w-3/4 animate-pulse rounded bg-ink/10" />
+          <div className="h-2.5 w-1/3 animate-pulse rounded bg-ink/10" />
         </div>
       ))}
     </div>
@@ -238,7 +238,7 @@ function ProfileLink({ className = '' }: { className?: string }) {
       href={`https://github.com/${USER}`}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-teal-400 focus:outline-none focus-visible:underline ${className}`}
+      className={`inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-process focus:outline-none focus-visible:underline ${className}`}
     >
       View profile on GitHub <ExternalLink className="h-3.5 w-3.5" />
     </a>
@@ -289,19 +289,19 @@ export default function GitHubFeed() {
   const langStats = feed ? computeLangStats(feed.repos) : [];
 
   return (
-    <SectionBody>
-      <SectionHeader
-        eyebrow="Activity"
-        title="On GitHub"
-        description={<>Recent public activity from <a href={`https://github.com/${USER}`} target="_blank" rel="noopener noreferrer" className="text-zinc-200 underline decoration-white/20 underline-offset-4 hover:text-teal-400">@{USER}</a>.</>}
-      />
-
+    <Stage
+      index="06"
+      name="Monitor"
+      log="Live, refreshed every 30 minutes"
+      title="On GitHub"
+        description={<>Recent public activity from <a href={`https://github.com/${USER}`} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-ink/30 underline-offset-4 hover:text-process">@{USER}</a>.</>}
+    >
       {!feed && !loading ? (
         // GitHub refused and nothing is cached: link out instead of hiding the section.
         <Reveal className={`${cardClass} flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between`}>
           <div className="flex items-center gap-3">
-            <Github className="h-6 w-6 text-zinc-400" />
-            <p className="text-sm text-zinc-400">Live activity couldn't be loaded right now.</p>
+            <Github className="h-6 w-6 text-steel" />
+            <p className="text-sm text-steel">Live activity couldn't be loaded right now.</p>
           </div>
           <ProfileLink />
         </Reveal>
@@ -309,15 +309,15 @@ export default function GitHubFeed() {
         <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
           {/* Recent events */}
           <Reveal className={`${cardClass} overflow-hidden`}>
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-              <span className="text-xs text-zinc-500">
+            <div className="flex items-center justify-between border-b border-ink/15 px-5 py-3">
+              <span className="text-xs text-steel">
                 {feed ? `Updated ${timeAgo(new Date(feed.at).toISOString())}` : 'Loading…'}
-                {failed && feed && ' · couldn’t refresh, showing saved data'}
+                {failed && feed && '. Couldn’t refresh, so this is saved data.'}
               </span>
               <button
                 onClick={refresh}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-zinc-200 disabled:opacity-40 focus:outline-none focus-visible:underline"
+                className="inline-flex items-center gap-1.5 text-xs text-steel transition-colors hover:text-ink disabled:opacity-40 focus:outline-none focus-visible:underline"
               >
                 <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
                 Refresh
@@ -326,9 +326,9 @@ export default function GitHubFeed() {
             {loading && !feed ? (
               <Skeleton rows={5} />
             ) : items.length === 0 ? (
-              <p className="px-5 py-8 text-center text-sm text-zinc-500">No recent public activity.</p>
+              <p className="px-5 py-8 text-center text-sm text-steel">No recent public activity.</p>
             ) : (
-              <ul className="divide-y divide-white/[0.06]">
+              <ul className="divide-y divide-ink/15">
                 {items.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -337,14 +337,14 @@ export default function GitHubFeed() {
                         href={item.link ?? item.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-start gap-3 px-5 py-3 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:bg-white/[0.05]"
+                        className="flex items-start gap-3 px-5 py-3 transition-colors hover:bg-plate focus:outline-none focus-visible:bg-plate"
                       >
-                        <Icon size={15} className="mt-0.5 flex-shrink-0 text-zinc-500" />
+                        <Icon size={15} className="mt-0.5 flex-shrink-0 text-steel" />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm text-zinc-300">{item.label}</span>
-                          <span className="block text-xs text-zinc-500">{item.repo}</span>
+                          <span className="block truncate text-sm text-ink">{item.label}</span>
+                          <span className="block text-xs text-steel">{item.repo}</span>
                         </span>
-                        <span className="flex-shrink-0 text-xs text-zinc-500">{item.time}</span>
+                        <span className="flex-shrink-0 text-xs text-steel">{item.time}</span>
                       </a>
                     </li>
                   );
@@ -357,7 +357,7 @@ export default function GitHubFeed() {
           <div className="space-y-6">
             {langStats.length > 0 && (
               <Reveal className={`${cardClass} p-5`}>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Languages</p>
+                <p className="mb-3 text-xs font-semibold text-steel">Languages</p>
                 <div className="mb-3 flex h-2 gap-px overflow-hidden rounded-full">
                   {langStats.map(({ lang, pct, color }) => (
                     <div key={lang} style={{ width: `${pct}%`, background: color }} title={`${lang} ${pct}%`} className="h-full" />
@@ -365,9 +365,9 @@ export default function GitHubFeed() {
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1.5">
                   {langStats.map(({ lang, pct, color }) => (
-                    <span key={lang} className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
+                    <span key={lang} className="inline-flex items-center gap-1.5 text-xs text-steel">
                       <span className="h-2 w-2 rounded-full" style={{ background: color }} />
-                      {lang} <span className="text-zinc-600">{pct}%</span>
+                      {lang} <span className="text-steel-light">{pct}%</span>
                     </span>
                   ))}
                 </div>
@@ -375,27 +375,27 @@ export default function GitHubFeed() {
             )}
 
             <Reveal className={`${cardClass} overflow-hidden`}>
-              <p className="border-b border-white/10 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+              <p className="border-b border-ink/15 px-5 py-3 text-xs font-semibold text-steel">
                 Recently active
               </p>
               {loading && !feed ? (
                 <Skeleton rows={3} />
               ) : (
-                <ul className="divide-y divide-white/[0.06]">
+                <ul className="divide-y divide-ink/15">
                   {repos.map((repo) => (
                     <li key={repo.name}>
                       <a
                         href={repo.html_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block px-5 py-3 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:bg-white/[0.05]"
+                        className="block px-5 py-3 transition-colors hover:bg-plate focus:outline-none focus-visible:bg-plate"
                       >
                         <span className="flex items-center justify-between gap-3">
-                          <span className="truncate text-sm font-medium text-zinc-200">{repo.name}</span>
-                          <span className="flex-shrink-0 text-xs text-zinc-500">{timeAgo(repo.pushed_at)}</span>
+                          <span className="truncate text-sm font-medium text-ink">{repo.name}</span>
+                          <span className="flex-shrink-0 text-xs text-steel">{timeAgo(repo.pushed_at)}</span>
                         </span>
                         {repo.description && (
-                          <span className="mt-1 line-clamp-1 text-xs text-zinc-500">{repo.description}</span>
+                          <span className="mt-1 line-clamp-1 text-xs text-steel">{repo.description}</span>
                         )}
                       </a>
                     </li>
@@ -408,6 +408,6 @@ export default function GitHubFeed() {
           </div>
         </div>
       )}
-    </SectionBody>
+    </Stage>
   );
 }

@@ -11,14 +11,17 @@ My personal portfolio: a React + TypeScript single-page app, live at **[hamdankh
 
 ## Stack
 
-React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · React Router · Netlify (security headers + CSP in `netlify.toml`)
+React 18 · TypeScript · Vite 8 · Tailwind CSS · Framer Motion · React Router · Netlify (security headers + CSP in `netlify.toml`)
 
 ## Run locally
+
+Requires Node 20.19+ or 22.12+ (Vite 8).
 
 ```bash
 npm ci
 npm run dev      # http://localhost:5173
 npm run build    # typecheck + production build to dist/
+npm run lint     # ESLint 9 (flat config in eslint.config.js)
 ```
 
 ## Structure

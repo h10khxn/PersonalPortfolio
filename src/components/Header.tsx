@@ -15,7 +15,7 @@ const navItems: { name: string; target: string; href?: string }[] = [
 ];
 
 const linkBase =
-  'text-sm transition-colors duration-150 focus:outline-none focus-visible:text-white focus-visible:underline underline-offset-4';
+  'text-[15px] transition-colors duration-150 focus:outline-none focus-visible:underline decoration-2 underline-offset-[6px]';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,8 +33,8 @@ export default function Header() {
 
   const renderLink = (item: (typeof navItems)[number], mobile = false) => {
     const cls = mobile
-      ? `${linkBase} block rounded-lg px-3 py-2.5 text-base text-zinc-300 hover:bg-white/5 hover:text-white`
-      : `${linkBase} cursor-pointer ${active === item.target ? 'text-white' : 'text-zinc-400 hover:text-white'}`;
+      ? `${linkBase} block rounded-[3px] px-3 py-2.5 text-base text-ink hover:bg-panel`
+      : `${linkBase} cursor-pointer ${active === item.target ? 'text-ink underline decoration-process' : 'text-steel hover:text-ink'}`;
     return item.href ? (
       <RouterLink key={item.name} to={item.href} className={cls} onClick={close}>
         {item.name}
@@ -60,7 +60,7 @@ export default function Header() {
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#0a0a0b]/85 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-50 border-b border-ink/15 bg-plate/90 backdrop-blur-md"
       initial={false}
       animate={{ y: hidden ? -72 : 0 }}
       transition={{ duration: 0.2 }}
@@ -71,7 +71,7 @@ export default function Header() {
           href="#home"
           smooth
           duration={500}
-          className="cursor-pointer text-base font-semibold tracking-tight text-white focus:outline-none focus-visible:underline underline-offset-4"
+          className="cursor-pointer font-expanded text-base font-extrabold tracking-[-0.01em] text-ink focus:outline-none focus-visible:underline underline-offset-4"
           onClick={close}
         >
           Hamdan Khan
@@ -83,7 +83,7 @@ export default function Header() {
 
         <button
           onClick={() => setIsOpen((o) => !o)}
-          className="rounded-lg p-2 text-zinc-300 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 md:hidden"
+          className="rounded-[3px] p-2 text-ink hover:bg-panel focus:outline-none focus-visible:ring-2 focus-visible:ring-process md:hidden"
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
         >
@@ -94,7 +94,7 @@ export default function Header() {
       <AnimatePresence>
         {isOpen && (
           <motion.nav
-            className="border-t border-white/[0.06] bg-[#0a0a0b] px-5 pb-4 pt-2 md:hidden"
+            className="border-t border-ink/15 bg-plate px-5 pb-4 pt-2 md:hidden"
             aria-label="Main"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}

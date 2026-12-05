@@ -188,25 +188,7 @@ export default function Experience() {
     <div
       ref={sectionRef}
       className="relative overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #0a0a0a 0%, #0c0800 40%, #080810 100%)' }}
     >
-      {/* Top fade */}
-      <div className="absolute top-0 w-full h-32 bg-gradient-to-b from-black to-transparent z-10 pointer-events-none" />
-
-      {/* Aurora orbs */}
-      <div
-        className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full blur-[130px] pointer-events-none aurora-1"
-        style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.10) 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] rounded-full blur-[110px] pointer-events-none aurora-2"
-        style={{ background: 'radial-gradient(circle, rgba(239,68,68,0.08) 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute top-2/3 left-1/2 w-[350px] h-[350px] rounded-full blur-[90px] pointer-events-none aurora-3"
-        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.06) 0%, transparent 70%)' }}
-      />
-
       <div className="relative z-20 px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
         <div className="max-w-5xl mx-auto">
 
@@ -258,8 +240,6 @@ export default function Experience() {
         </div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-black to-transparent z-10 pointer-events-none" />
     </div>
   );
 }

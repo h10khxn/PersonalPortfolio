@@ -91,49 +91,8 @@ const glowVariants = {
 
 export default function Certifications() {
   return (
-    <div className="w-full py-20 bg-black/50 backdrop-blur-sm overflow-hidden relative">
-      {/* Top Gradient to Match Section Above */}
-      <motion.div
-        className="absolute top-0 w-full h-32 bg-gradient-to-b from-black to-transparent z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2 }}
-      />
-
-      {/* Animated background glow effects */}
-      <motion.div
-        className="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/15 rounded-full filter blur-[100px]"
-        animate={{
-          x: [0, 100, 0],
-          y: [0, 50, 0],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "linear"
-        }}
-      />
-      <motion.div
-        className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-500/15 rounded-full filter blur-[100px]"
-        animate={{
-          x: [0, -100, 0],
-          y: [0, -50, 0],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "linear"
-        }}
-      />
-      {/* New Phased Background Animation */}
-      <motion.div
-        className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-black to-transparent"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2 }}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 relative z-20">
+    <div className="w-full overflow-hidden relative px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div className="max-w-7xl mx-auto relative z-20">
         {/* Animated heading */}
         <motion.div 
           className="text-center mb-16"

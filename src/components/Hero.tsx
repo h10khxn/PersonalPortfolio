@@ -96,10 +96,9 @@ export default function Hero() {
 
       {/* ── Aurora orbs ─────────────────────────────────────────────── */}
       {/*
-        Five large, heavily blurred gradient orbs that drift slowly using
-        the aurora-1/2/3 keyframes defined in index.css. Together they
-        create the northern-lights feel. Orbs are intentionally larger
-        on the hero than on other sections so the landing page has impact.
+        Two large, heavily blurred gradient orbs that drift slowly using
+        the aurora-1/2 keyframes defined in index.css. The hero is the only
+        section that keeps the full aurora treatment.
       */}
       <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
 
@@ -114,12 +113,6 @@ export default function Hero() {
           className="absolute -bottom-24 -left-24 w-[550px] h-[550px] sm:w-[750px] sm:h-[750px] lg:w-[900px] lg:h-[900px] rounded-full blur-[150px] aurora-2"
           style={{ background: "radial-gradient(circle, rgba(20,184,166,0.09) 0%, transparent 70%)" }}
         />
-
-        {/* Emerald — center accent */}
-        <div
-          className="absolute top-1/2 -translate-y-1/2 left-1/4 w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] rounded-full blur-[130px] aurora-3"
-          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.07) 0%, transparent 70%)" }}
-        />
       </div>
 
       {/* ── Grain overlay (depth / texture) ─────────────────────────── */}
@@ -127,7 +120,7 @@ export default function Hero() {
 
       {/* ── Bottom section fade into next section ───────────────────── */}
       <motion.div
-        className="absolute bottom-0 w-full h-48 sm:h-40 bg-gradient-to-t from-black to-transparent z-[3] pointer-events-none"
+        className="absolute bottom-0 w-full h-48 sm:h-40 bg-gradient-to-t from-[#0b1519] to-transparent z-[3] pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.5 }}

@@ -238,21 +238,7 @@ export default function GitHubFeed() {
     <div
       ref={sectionRef}
       className="relative overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #080810 0%, #060610 50%, #080810 100%)' }}
     >
-      {/* Top fade */}
-      <div className="absolute top-0 w-full h-24 bg-gradient-to-b from-black to-transparent z-10 pointer-events-none" />
-
-      {/* Aurora orbs */}
-      <div
-        className="absolute top-1/3 right-1/4 w-[400px] h-[400px] rounded-full blur-[120px] pointer-events-none aurora-2"
-        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-1/4 left-1/3 w-[300px] h-[300px] rounded-full blur-[100px] pointer-events-none aurora-1"
-        style={{ background: 'radial-gradient(circle, rgba(20,184,166,0.07) 0%, transparent 70%)' }}
-      />
-
       <div className="relative z-20 px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
         <div className="max-w-3xl mx-auto">
 
@@ -468,8 +454,6 @@ export default function GitHubFeed() {
         </div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 w-full h-24 bg-gradient-to-t from-black to-transparent z-10 pointer-events-none" />
     </div>
   );
 }

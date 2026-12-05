@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, useInView, useAnimation, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView, useAnimation } from 'framer-motion';
 import { Code2, Database, Cloud, Layout, Cpu, BrainCircuit, Sparkles } from 'lucide-react';
 
 const skills = [
@@ -124,10 +124,6 @@ const cardVariants = {
 export default function Skills() {
   const [hoveredTag, setHoveredTag] = useState<string | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"]
-  });
   
   const titleControls = useAnimation();
   const subtitleControls = useAnimation();
@@ -138,9 +134,6 @@ export default function Skills() {
     margin: "-20% 0px -20% 0px",
     amount: 0.1,
   });
-
-  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.4, 1, 1, 0.4]);
 
   useEffect(() => {
     if (isInView) {
@@ -153,15 +146,7 @@ export default function Skills() {
   return (
     <div
       ref={sectionRef}
-      className="min-h-screen relative overflow-hidden bg-gray-900"
-      style={{
-        background: `
-          radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.1) 0%, transparent 50%),
-          radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-          radial-gradient(circle at 40% 60%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
-          linear-gradient(135deg, #050510 0%, #080820 50%, #050510 100%)
-        `
-      }}
+      className="relative overflow-hidden"
     >
       {/* Faint section number */}
       <div
@@ -171,25 +156,8 @@ export default function Skills() {
         02
       </div>
 
-      {/* Top Gradient to Match Section Above */}
-      <motion.div
-        className="absolute top-0 w-full h-32 bg-gradient-to-b from-black to-transparent z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2 }}
-      />
 
-      {/* Animated background mesh */}
-      <motion.div 
-        className="absolute inset-0"
-        style={{ y, opacity }}
-      >
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-gradient-to-r from-teal-400/10 to-cyan-400/10 rounded-full blur-3xl animate-pulse aurora-1" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-indigo-500/10 to-violet-400/10 rounded-full blur-3xl animate-pulse aurora-2" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-3/4 left-1/2 w-64 h-64 bg-gradient-to-r from-emerald-400/10 to-teal-400/10 rounded-full blur-3xl animate-pulse aurora-3" style={{ animationDelay: '4s' }} />
-      </motion.div>
-
-      <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
         <div className="max-w-7xl mx-auto">
           
           {/* Hero Section */}
@@ -378,13 +346,6 @@ export default function Skills() {
         </div>
       </div>
       
-      {/* Bottom Gradient Fade */}
-      <motion.div
-        className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-black to-transparent"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2 }}
-      />
     </div>
   );
 }

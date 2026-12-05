@@ -28,7 +28,7 @@ export default function Contact() {
   ];
 
   return (
-    <section className="relative py-24 sm:py-32 bg-black overflow-hidden">
+    <div className="relative py-20 sm:py-24 overflow-hidden">
       {/* Faint section number */}
       <div
         className="absolute -top-6 right-4 sm:right-12 text-[120px] sm:text-[180px] font-black select-none pointer-events-none leading-none"
@@ -42,9 +42,6 @@ export default function Contact() {
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[280px] rounded-full blur-[120px] pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(20,184,166,0.09) 0%, transparent 70%)' }}
       />
-
-      {/* Top edge fade */}
-      <div className="absolute top-0 w-full h-24 bg-gradient-to-b from-black to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 text-center">
 
@@ -165,6 +162,6 @@ export default function Contact() {
           Usually responds within 24 hours
         </motion.p>
       </div>
-    </section>
+    </div>
   );
 }

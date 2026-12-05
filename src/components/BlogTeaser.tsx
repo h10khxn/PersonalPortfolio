@@ -14,19 +14,11 @@ export default function BlogTeaser() {
     <div
       ref={ref}
       className="relative overflow-hidden"
-      style={{ background: 'linear-gradient(160deg, #080810 0%, #0a0818 50%, #080a0a 100%)' }}
     >
-      {/* Top fade */}
-      <div className="absolute top-0 w-full h-32 bg-gradient-to-b from-black to-transparent z-10 pointer-events-none" />
-
-      {/* Aurora orbs */}
+      {/* Single soft accent orb */}
       <div
         className="absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full blur-[140px] pointer-events-none aurora-2"
         style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.10) 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] rounded-full blur-[120px] pointer-events-none aurora-3"
-        style={{ background: 'radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%)' }}
       />
 
       <div className="relative z-20 px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
@@ -123,8 +115,6 @@ export default function BlogTeaser() {
         </div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-black to-transparent z-10 pointer-events-none" />
     </div>
   );
 }

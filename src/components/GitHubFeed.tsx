@@ -10,11 +10,14 @@ interface GitHubEvent {
   repo: { name: string; url: string };
   created_at: string;
   payload: {
-    commits?: { message: string; sha: string }[];
+    // GitHub has trimmed these payloads over time (e.g. PRs no longer carry a
+    // title and pushes no longer list commits), so every field is optional.
+    commits?: { message?: string; sha?: string }[];
     ref?: string;
     ref_type?: string;
     head?: string;
-    pull_request?: { title: string; merged: boolean; html_url: string };
+    number?: number;
+    pull_request?: { title?: string; merged?: boolean; html_url?: string; number?: number };
     action?: string;
   };
 }
@@ -91,9 +94,8 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
     if (ev.type === 'PushEvent') {
       const branch = (ev.payload.ref ?? '').replace('refs/heads/', '') || 'main';
       const sha = ev.payload.head?.slice(0, 7);
-      const msg = ev.payload.commits?.length
-        ? ev.payload.commits[0].message.split('\n')[0].slice(0, 72)
-        : `Pushed ${sha ? sha : 'commits'} to ${branch}`;
+      const firstLine = ev.payload.commits?.[0]?.message?.split('\n')[0];
+      const msg = firstLine ? firstLine.slice(0, 72) : `Pushed to ${branch}`;
       items.push({
         id: ev.id,
         icon: GitCommit,
@@ -131,16 +133,18 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
       });
     } else if (ev.type === 'PullRequestEvent' && ev.payload.pull_request) {
       const pr = ev.payload.pull_request;
+      const number = pr.number ?? ev.payload.number;
+      const verb = ev.payload.action === 'closed' ? (pr.merged ? 'Merged' : 'Closed') : 'Opened';
       items.push({
         id: ev.id,
         icon: GitPullRequest,
         iconColor: pr.merged ? 'text-violet-400' : 'text-cyan-400',
         iconBg: pr.merged ? 'bg-violet-500/15' : 'bg-cyan-500/15',
-        label: pr.title.slice(0, 72),
+        label: pr.title ? pr.title.slice(0, 72) : `${verb} pull request${number ? ` #${number}` : ''}`,
         repo: repoName,
         repoUrl,
         time: timeAgo(ev.created_at),
-        link: pr.html_url,
+        link: pr.html_url ?? (number ? `${repoUrl}/pull/${number}` : repoUrl),
       });
     } else if (ev.type === 'WatchEvent') {
       items.push({

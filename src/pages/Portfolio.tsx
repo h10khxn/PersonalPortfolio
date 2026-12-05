@@ -16,21 +16,26 @@ const GitHubFeed = lazy(() => import('../components/GitHubFeed'));
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen text-paper">
       <Header />
       <section id="home"><Hero /></section>
-      <section id="experience" className="surface-alt"><Experience /></section>
-      <section id="projects" className="surface-base"><ProjectsAndDetails /></section>
-      <section id="skills" className="surface-alt">
-        <Skills />
-        <Suspense fallback={<div className="h-56 sm:h-60" />}><TechWheel /></Suspense>
+      <section id="experience"><Experience /></section>
+      <section id="projects"><ProjectsAndDetails /></section>
+      <section id="skills">
+        <Skills>
+          <Suspense fallback={<div className="mt-16 h-40" />}><TechWheel /></Suspense>
+        </Skills>
       </section>
-      <section id="certifications" className="surface-base"><Certifications /></section>
-      <section id="blog" className="surface-alt"><BlogTeaser /></section>
-      <section id="activity" className="surface-base">
+      <section id="certifications"><Certifications /></section>
+      <section id="blog"><BlogTeaser /></section>
+      <section id="activity">
         <Suspense fallback={null}><GitHubFeed /></Suspense>
       </section>
-      <section id="contact" className="surface-alt"><Contact /></section>
+      <section id="contact"><Contact /></section>
+      {/* End of the process line */}
+      <div aria-hidden="true" className="mx-auto max-w-6xl px-5 sm:px-8">
+        <span className="ml-0 block h-3 w-3 -translate-x-1/2 -translate-y-1/2 bg-ink" />
+      </div>
       <section id="footer"><Footer /></section>
     </div>
   );

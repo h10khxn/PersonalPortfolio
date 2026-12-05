@@ -87,7 +87,7 @@ const projects: Project[] = [
     summary: "React + TypeScript weather app with forecasts for any city and a favourites list on the home page.",
     description: "Developed a weather app that displays the current weather and forecast for any location around the world. Favorited cities displayed on main page. Used a Rest API to fetch weather data.",
     tech: ["React", "TypeScript", "Tanstack Query", "Tailwind CSS", "OpenWeatherMap Rest API"],
-    image: '/SKYCAST.png',
+    image: '/skycast.webp',
     date: '2024',
     links: {
       live: "https://skycastweathernet.netlify.app/",
@@ -108,7 +108,7 @@ const projects: Project[] = [
     summary: "This site: a React + TypeScript SPA with a blog, GitHub activity feed and Netlify CI/CD.",
     description: "Designed and built this portfolio from scratch — a React + TypeScript SPA with a video hero, teal/cyan dark theme, responsive project grid, blog section, GitHub activity feed, and CI/CD deployment via Netlify. Researched web security (SQL injection, XSS, SSRF) and shipped security headers and a content security policy.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "Netlify"],
-    image: "/logo.jpg",
+    image: "/logo-card.webp",
     date: "2025",
     links: {
       live: "https://hamdankhan.dev",

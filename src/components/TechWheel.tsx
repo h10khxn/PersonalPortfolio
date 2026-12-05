@@ -3,6 +3,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, FreeMode } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
+import { useReducedMotion } from 'framer-motion';
 import { Container } from './ui';
 
 const technologies = [
@@ -29,6 +30,8 @@ const technologies = [
 
 const TechWheel: React.FC = () => {
   const swiperRef = useRef<SwiperType>();
+  // Static, swipeable strip for visitors who prefer reduced motion
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="pb-20 sm:pb-24">
@@ -50,7 +53,7 @@ const TechWheel: React.FC = () => {
                   enabled: true,
                   momentum: false,
                 }}
-                autoplay={{
+                autoplay={reduceMotion ? false : {
                   delay: 0,
                   disableOnInteraction: false,
                   pauseOnMouseEnter: false,

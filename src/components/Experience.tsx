@@ -236,7 +236,7 @@ export default function Experience() {
             {experiences.length > 1 && (
               <div
                 className="absolute left-[7px] sm:left-[7px] top-4 bottom-4 w-px"
-                style={{ background: 'linear-gradient(to bottom, rgba(245,158,11,0.5) 0%, rgba(20,184,166,0.5) 100%)' }}
+                style={{ background: 'linear-gradient(to bottom, rgba(20,184,166,0.5) 0%, rgba(245,158,11,0.5) 50%, rgba(99,102,241,0.5) 100%)' }}
               />
             )}
 

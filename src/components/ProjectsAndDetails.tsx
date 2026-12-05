@@ -1,5 +1,6 @@
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { Calendar, ArrowLeft, ArrowRight, Globe, Github, Briefcase } from 'lucide-react';
 
 interface Project {
@@ -219,6 +220,13 @@ export default function ProjectsAndDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const project = id ? projects.find((p) => p.id.toString() === id) : undefined;
+  // This component renders on both "/" and "/project/:id", so it owns the
+  // page meta for both: project pages get their own, "/" gets the defaults.
+  usePageMeta(
+    project
+      ? { title: project.title, description: project.summary, path: `/project/${project.id}` }
+      : { path: '/' }
+  );
 
   // ── Detail view ────────────────────────────────────────────────────────────
   if (project) {

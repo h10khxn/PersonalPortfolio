@@ -43,7 +43,7 @@ const skills = [
       "SCADA / HMI",
       "ADMS / EMS / DMS",
       "GE D20 / D25 RTUs",
-      "Eaton SMP Gateways",
+      "Eaton SMP SG4250 / SG4260 Gateways",
       "DNP3",
       "IEC 61850",
       "TCP/IP & UDP",

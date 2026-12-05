@@ -71,7 +71,7 @@ const experiences = [
         name: 'RTU & Gateway Programming',
         items: [
           'Programmed GE D20 and D25 RTUs with senior engineer support: firmware control logic, I/O point mapping and state-machine interlocking for breakers, transformers and station auxiliary systems.',
-          'Programmed Eaton SMP station gateways, including "best-of" logic that selects between redundant A and B protection relays from different vendors, so SCADA never lost values.',
+          'Programmed Eaton SMP SG4250 and SG4260 station gateways, including "best-of" logic that selects between redundant A and B protection relays from different vendors, so SCADA never lost values.',
           'Executed firmware deployments and dual-system regression tests across live and backup databases.',
         ],
       },
@@ -86,7 +86,7 @@ const experiences = [
     stack: [
       'SCADA / HMI',
       'GE D20 / D25 RTUs',
-      'Eaton SMP',
+      'Eaton SMP SG4250 / SG4260',
       'DNP3',
       'IEC 61850',
       'Linux',

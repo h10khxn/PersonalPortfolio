@@ -23,12 +23,12 @@ export const posts: Post[] = [
     date: '2025-04-15',
     tags: ['DevOps', 'Jenkins', 'Docker', 'Kubernetes'],
     excerpt:
-      'How I designed and shipped a full CI/CD pipeline for a Node.js backend service during my contract at Wouessi Digital. Zero to automated deployments.',
+      'How I automated testing, linting and Docker builds in a Jenkins CI/CD pipeline with Kubernetes deployments during my software engineering internship at Wouessi Digital.',
     readTime: 5,
     content: [
       {
         type: 'p',
-        text: 'When I joined Wouessi Digital as a contract Software Engineer, one of my first tasks was setting up a CI/CD pipeline for a Node.js backend that processed federal IT procurement contracts. There was no pipeline. Deployments were manual, tests were run locally, and Docker images were built by hand. This is how I fixed that.',
+        text: 'During my software engineering internship at Wouessi Digital, part of my work was automating testing, linting and Docker builds for a Node.js backend that processed federal IT procurement records, using a Jenkins CI/CD pipeline with Kubernetes deployments. This post walks through how that kind of pipeline fits together.',
       },
       {
         type: 'h2',
@@ -41,7 +41,7 @@ export const posts: Post[] = [
           'Docker for containerization',
           'Kubernetes for deployment',
           'Node.js / TypeScript backend',
-          'ESLint + Jest for linting and tests',
+          'Linting and unit tests',
         ],
       },
       {
@@ -51,6 +51,10 @@ export const posts: Post[] = [
       {
         type: 'p',
         text: 'The goal was simple: any push to the main branch should automatically install dependencies, lint, run unit tests, build a Docker image, and deploy to the Kubernetes cluster. If any stage fails, the pipeline stops and the deployment never happens.',
+      },
+      {
+        type: 'p',
+        text: 'A simplified Jenkinsfile showing the stage order:',
       },
       {
         type: 'code',
@@ -86,11 +90,11 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The biggest challenge was keeping the Docker image lean. The first build came in at 1.2GB. After switching to a multi-stage build and using node:20-alpine as the final base, it dropped to 180MB. That alone cut deploy time by more than half.',
+        text: 'Image size matters more than it first seems. A multi-stage Docker build, where dependencies are installed and the app is built in one stage and only the production output is copied into a small base image, keeps images lean, which makes every build, push and deploy faster.',
       },
       {
         type: 'quote',
-        text: 'Automation is not a nice-to-have. A 10-minute manual deploy done 20 times a week is 3+ hours of lost engineering time every month.',
+        text: 'Automation is not a nice-to-have. Every manual deploy is time not spent on the product, and one more chance to skip a step.',
       },
       {
         type: 'p',
@@ -104,7 +108,7 @@ export const posts: Post[] = [
     date: '2025-04-28',
     tags: ['TypeScript', 'Node.js', 'Data Engineering'],
     excerpt:
-      'The architecture decisions behind a backend service that extracted, normalized, and exposed 7,000+ federal IT procurement contracts for competitive benchmarking.',
+      'The design decisions behind TypeScript and Node.js pipelines that extracted, cleaned and structured 7,000+ federal IT procurement records and served them to dashboards through REST APIs.',
     readTime: 4,
     content: [
       {
@@ -117,7 +121,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The raw dataset contained 7,000+ IT contract records from the Government of Canada\'s open data portal. The client needed to benchmark their bids against historical contract values and identify which vendors were winning which categories of work.',
+        text: 'The raw data held 7,000+ federal IT procurement records. The goal was to turn them into clean, structured data that front-end dashboards could query, for example to compare contract values or see which vendors won which kinds of work.',
       },
       {
         type: 'h2',
@@ -125,7 +129,11 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Every record went through a three-stage pipeline: extract, normalize, validate. The normalize step handled the bulk of the complexity. It mapped 40+ inconsistent field names down to a clean schema, parsed dates across 6 different formats, and bucketed vendor names that appeared under multiple spellings.',
+        text: 'Every record went through three steps: extract, normalize, validate. The normalize step handled most of the complexity: mapping inconsistent field names to one clean schema, parsing dates written in several formats, and grouping vendor names that appeared under more than one spelling.',
+      },
+      {
+        type: 'p',
+        text: 'A simplified sketch of the normalize step:',
       },
       {
         type: 'code',
@@ -159,7 +167,7 @@ function normalize(raw: RawRecord): Contract | null {
       },
       {
         type: 'p',
-        text: 'REST endpoints let the dashboard team query contracts by ministry, vendor, date range, or category without touching the raw files. Filtering happened at the API layer, not the client. That kept payloads small and queries fast.',
+        text: 'REST APIs served the structured data to the front-end dashboards, so the dashboards never had to deal with the raw files. Doing the cleanup once, on the backend, means every consumer sees the same normalized data.',
       },
       {
         type: 'quote',
@@ -173,12 +181,12 @@ function normalize(raw: RawRecord): Contract | null {
     date: '2026-01-20',
     tags: ['Research', 'Distributed Systems', 'Real-Time Systems'],
     excerpt:
-      'An ongoing look at the patterns that make real-time telemetry pipelines reliable in practice. Signal propagation guarantees, cross-layer failure diagnosis, and idempotent state reporting.',
+      'An ongoing look at patterns that make real-time telemetry pipelines reliable: end-to-end signal verification, cross-layer failure diagnosis, and idempotent state reporting.',
     readTime: 6,
     content: [
       {
         type: 'p',
-        text: 'Real-time telemetry pipelines have a deceptively simple job: move data from sensors to consumers quickly and correctly. In practice, "correctly" is the hard part. This post documents patterns I\'ve been studying and applying while working on monitoring infrastructure at Hydro One.',
+        text: 'Real-time telemetry pipelines have a deceptively simple job: move data from sensors to consumers quickly and correctly. In practice, "correctly" is the hard part. This post documents patterns I\'ve been studying, informed by my co-op at Hydro One, where I tested SCADA alarms, controls and telemetry end to end.',
       },
       {
         type: 'h2',
@@ -194,7 +202,11 @@ function normalize(raw: RawRecord): Contract | null {
       },
       {
         type: 'p',
-        text: 'The most effective validation technique I\'ve used is injecting structured input events at the source and verifying their exact representation at every downstream layer. This is different from unit testing the pipeline logic. It tests the live system end-to-end, including serialization, network transport, and backend ingestion.',
+        text: 'The most effective validation technique I\'ve used is simulating a value at the source and verifying its exact representation at every downstream layer. This is different from unit testing the pipeline logic. It tests the live system end to end, including serialization, network transport, and backend ingestion.',
+      },
+      {
+        type: 'p',
+        text: 'The idea, sketched as illustrative Python (not the tooling used at Hydro One):',
       },
       {
         type: 'code',

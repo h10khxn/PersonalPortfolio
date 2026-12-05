@@ -15,15 +15,15 @@ export default function Portfolio() {
     <div className="min-h-screen text-white">
       <Header />
       <section id="home" className="pt-0"><Hero /></section>
-      <section id="skills" className="py-0"><Skills /></section>
-      <section id="technologies" className="py-0"><TechWheel /></section>
-      <section id="experience" className="py-0"><Experience /></section>
-      <section id="projects" className="py-0"><ProjectsAndDetails /></section>
-      <section id="activity" className="py-0"><GitHubFeed /></section>
-      <section id="blog" className="py-0"><BlogTeaser /></section>
-      <section id="certifications" className="py-0"><Certifications /></section>
-      <section id="contact" className="py-0"><Contact /></section>
-      <section id="footer" className="py-0"><Footer /></section>
+      <section id="skills" className="surface-alt"><Skills /></section>
+      <section id="technologies" className="surface-base"><TechWheel /></section>
+      <section id="experience" className="surface-alt"><Experience /></section>
+      <section id="projects" className="surface-base"><ProjectsAndDetails /></section>
+      <section id="activity" className="surface-alt"><GitHubFeed /></section>
+      <section id="blog" className="surface-base"><BlogTeaser /></section>
+      <section id="certifications" className="surface-alt"><Certifications /></section>
+      <section id="contact" className="surface-base"><Contact /></section>
+      <section id="footer"><Footer /></section>
     </div>
   );
 }

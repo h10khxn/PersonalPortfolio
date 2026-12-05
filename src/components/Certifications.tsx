@@ -36,6 +36,15 @@ const certifications = [
     date: 'Currently Enrolled',
     description: 'Developed web applications using HTML, CSS, JavaScript, Python, and Django. Worked on database design, API integration, scalability, security, and user experience. Leveraged tools like Git, Heroku, and SQL to design, implement, and deploy dynamic, scalable web applications.',
     url: 'https://pll.harvard.edu/course/cs50s-web-programming-python-and-javascript'
+  },
+  {
+    // Not earned yet: rendered with a "Planned" badge and dashed border.
+    title: 'NVIDIA-Certified Associate (NCA-AMAD or NCA-GENL)',
+    issuer: 'NVIDIA',
+    date: 'Planned: January 2027',
+    description: 'Planned certification, not yet earned. I intend to sit one of the NVIDIA associate exams (NCA-AMAD or NCA-GENL) in January 2027.',
+    url: '',
+    planned: true
   }
 ];
 
@@ -91,49 +100,8 @@ const glowVariants = {
 
 export default function Certifications() {
   return (
-    <div className="w-full py-20 bg-black/50 backdrop-blur-sm overflow-hidden relative">
-      {/* Top Gradient to Match Section Above */}
-      <motion.div
-        className="absolute top-0 w-full h-32 bg-gradient-to-b from-black to-transparent z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2 }}
-      />
-
-      {/* Animated background glow effects */}
-      <motion.div
-        className="absolute top-0 left-1/4 w-96 h-96 bg-teal-500/15 rounded-full filter blur-[100px]"
-        animate={{
-          x: [0, 100, 0],
-          y: [0, 50, 0],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "linear"
-        }}
-      />
-      <motion.div
-        className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-500/15 rounded-full filter blur-[100px]"
-        animate={{
-          x: [0, -100, 0],
-          y: [0, -50, 0],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "linear"
-        }}
-      />
-      {/* New Phased Background Animation */}
-      <motion.div
-        className="absolute bottom-0 w-full h-32 bg-gradient-to-t from-black to-transparent"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2 }}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 relative z-20">
+    <div className="w-full overflow-hidden relative px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div className="max-w-7xl mx-auto relative z-20">
         {/* Animated heading */}
         <motion.div 
           className="text-center mb-16"
@@ -197,13 +165,18 @@ export default function Certifications() {
                   }}
                 />
                 
-                <div className="relative bg-gradient-to-br from-gray-800/90 to-gray-900/90 p-8 rounded-xl border border-gray-700 hover:border-teal-400/50 transition-all duration-300 h-full flex flex-col backdrop-blur-sm">
+                <div className={`relative bg-gradient-to-br from-gray-800/90 to-gray-900/90 p-8 rounded-xl border hover:border-teal-400/50 transition-all duration-300 h-full flex flex-col backdrop-blur-sm ${cert.planned ? 'border-dashed border-amber-500/40' : 'border-gray-700'}`}>
                   <motion.div 
                     className="flex-1"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.2 }}
                   >
+                    {cert.planned && (
+                      <span className="inline-block mb-3 px-2.5 py-0.5 text-xs uppercase tracking-wider rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                        Planned · not yet earned
+                      </span>
+                    )}
                     <h3 className="text-xl font-bold text-white mb-3 group-hover:text-teal-400 transition-colors duration-300">
                       {cert.title}
                     </h3>

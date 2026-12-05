@@ -9,17 +9,16 @@ export default function Hero() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [animationComplete, setAnimationComplete] = useState(false);
   const command = "npm install hamdan-khan";
-  const [showVideo, setShowVideo] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  useEffect(() => { setShowVideo(true); }, []);
-
+  // iOS only autoplays inline video that is muted, so set both flags on the element.
   useEffect(() => {
     if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
       videoRef.current.muted = true;
       videoRef.current.play().catch(() => {});
     }
-  }, [showVideo]);
+  }, []);
 
   useEffect(() => {
     if (phase === 0) {
@@ -71,20 +70,17 @@ export default function Hero() {
       />
 
       {/* Desktop video */}
-      {showVideo && (
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none hidden md:block"
-          {...({ defaultMuted: true } as any)}
-        >
-          <source src="/spacevid-ios-small.mp4" type="video/mp4" />
-        </video>
-      )}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none hidden md:block"
+      >
+        <source src="/spacevid-ios-small.mp4" type="video/mp4" />
+      </video>
 
       {/* Dark overlay — keeps text readable over the video */}
       <motion.div
@@ -96,10 +92,9 @@ export default function Hero() {
 
       {/* ── Aurora orbs ─────────────────────────────────────────────── */}
       {/*
-        Five large, heavily blurred gradient orbs that drift slowly using
-        the aurora-1/2/3 keyframes defined in index.css. Together they
-        create the northern-lights feel. Orbs are intentionally larger
-        on the hero than on other sections so the landing page has impact.
+        Two large, heavily blurred gradient orbs that drift slowly using
+        the aurora-1/2 keyframes defined in index.css. The hero is the only
+        section that keeps the full aurora treatment.
       */}
       <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
 
@@ -114,12 +109,6 @@ export default function Hero() {
           className="absolute -bottom-24 -left-24 w-[550px] h-[550px] sm:w-[750px] sm:h-[750px] lg:w-[900px] lg:h-[900px] rounded-full blur-[150px] aurora-2"
           style={{ background: "radial-gradient(circle, rgba(20,184,166,0.09) 0%, transparent 70%)" }}
         />
-
-        {/* Emerald — center accent */}
-        <div
-          className="absolute top-1/2 -translate-y-1/2 left-1/4 w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] rounded-full blur-[130px] aurora-3"
-          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.07) 0%, transparent 70%)" }}
-        />
       </div>
 
       {/* ── Grain overlay (depth / texture) ─────────────────────────── */}
@@ -127,7 +116,7 @@ export default function Hero() {
 
       {/* ── Bottom section fade into next section ───────────────────── */}
       <motion.div
-        className="absolute bottom-0 w-full h-48 sm:h-40 bg-gradient-to-t from-black to-transparent z-[3] pointer-events-none"
+        className="absolute bottom-0 w-full h-48 sm:h-40 bg-gradient-to-t from-[#0b1519] to-transparent z-[3] pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.5 }}
@@ -139,8 +128,20 @@ export default function Hero() {
         Scales from 320px phones → 4K TVs via progressive max-w steps.
         pt-20 clears the fixed header; pb-24 clears the scroll indicator.
       */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-20 pb-28 sm:pb-24">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-20 pb-28 sm:pb-24 lg:flex lg:items-center lg:justify-between lg:gap-12">
         <div className="w-full max-w-sm sm:max-w-lg lg:max-w-2xl xl:max-w-3xl">
+
+          {/* Small portrait on phones/tablets; the large one is in the right column on desktop */}
+          <motion.img
+            src="/headshot.png"
+            alt="Hamdan Khan"
+            width={64}
+            height={64}
+            className="lg:hidden w-16 h-16 rounded-full object-cover object-[50%_12%] bg-gradient-to-b from-slate-700 to-slate-900 ring-2 ring-teal-400/40 mb-4"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+          />
 
           {/* Status badge */}
           <motion.div
@@ -293,6 +294,24 @@ export default function Hero() {
             </>
           )}
         </div>
+
+        {/* Desktop portrait */}
+        <motion.div
+          className="hidden lg:block flex-shrink-0"
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
+        >
+          <div className="relative w-64 h-64 xl:w-80 xl:h-80 rounded-full p-[3px] bg-gradient-to-br from-teal-400/70 via-cyan-400/30 to-transparent shadow-[0_0_60px_-15px_rgba(20,184,166,0.5)]">
+            <img
+              src="/headshot.png"
+              alt="Hamdan Khan"
+              width={320}
+              height={320}
+              className="w-full h-full rounded-full object-cover object-[50%_12%] bg-gradient-to-b from-slate-700 to-slate-900"
+            />
+          </div>
+        </motion.div>
       </div>
 
       {/* ── Scroll indicator ─────────────────────────────────────────── */}

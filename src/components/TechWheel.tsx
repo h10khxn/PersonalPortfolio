@@ -30,13 +30,13 @@ const TechWheel: React.FC = () => {
   const swiperRef = useRef<SwiperType>();
 
   return (
-    <div className="bg-black">
-      <section className="py-10 bg-black">
+    <div>
+      <section className="py-10">
         <div className="max-w-7xl mx-auto px-4">
           <div className="relative max-w-7xl mx-auto">
             {/* Edge fades */}
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#050507] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#050507] to-transparent z-10 pointer-events-none" />
 
             <div className="overflow-hidden px-0">
               <Swiper

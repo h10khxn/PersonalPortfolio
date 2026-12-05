@@ -53,6 +53,18 @@ body, html {
   overflow-x: hidden;
 }
 
+/* Section surfaces: sections alternate between these two so neighbours
+   read as distinct blocks instead of one long near-black gradient. */
+.surface-base {
+  background-color: #050507;
+}
+.surface-alt {
+  background-color: #0b1519;
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(20, 184, 166, 0.07), transparent 70%);
+  border-top: 1px solid rgba(45, 212, 191, 0.08);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.08);
+}
+
 /* Film-grain overlay for hero depth */
 .hero-grain {
   position: absolute;

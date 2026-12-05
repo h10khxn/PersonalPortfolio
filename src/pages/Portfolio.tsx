@@ -18,19 +18,19 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen text-white">
       <Header />
-      <section id="home" className="pt-0"><Hero /></section>
-      <section id="skills" className="surface-alt"><Skills /></section>
-      <section id="technologies" className="surface-base">
-        <Suspense fallback={<div className="h-64 sm:h-72" />}><TechWheel /></Suspense>
-      </section>
+      <section id="home"><Hero /></section>
       <section id="experience" className="surface-alt"><Experience /></section>
       <section id="projects" className="surface-base"><ProjectsAndDetails /></section>
-      <section id="activity" className="surface-alt">
+      <section id="skills" className="surface-alt">
+        <Skills />
+        <Suspense fallback={<div className="h-40" />}><TechWheel /></Suspense>
+      </section>
+      <section id="certifications" className="surface-base"><Certifications /></section>
+      <section id="blog" className="surface-alt"><BlogTeaser /></section>
+      <section id="activity" className="surface-base">
         <Suspense fallback={null}><GitHubFeed /></Suspense>
       </section>
-      <section id="blog" className="surface-base"><BlogTeaser /></section>
-      <section id="certifications" className="surface-alt"><Certifications /></section>
-      <section id="contact" className="surface-base"><Contact /></section>
+      <section id="contact" className="surface-alt"><Contact /></section>
       <section id="footer"><Footer /></section>
     </div>
   );

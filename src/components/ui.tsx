@@ -26,7 +26,7 @@ const LINE_X = 'left-5 sm:left-8';
 const INDENT = 'pl-12 sm:pl-20';
 const BUBBLE_X = '-left-12 sm:-left-20';
 
-/** One stage's length of flowline: a dim track and a scroll-driven fill. */
+/** The flowline: a dim track and a fill that follows the reader down the page. */
 function Flowline({ target }: { target: RefObject<HTMLElement> }) {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
@@ -40,7 +40,6 @@ function Flowline({ target }: { target: RefObject<HTMLElement> }) {
     return Math.min(1, Math.max(0, p));
   });
   const top = useTransform(progress, (v) => `${v * 100}%`);
-  // Only the stage being read carries the packet.
   const packetOpacity = useTransform(progress, (v) => (v > 0 && v < 1 ? 1 : 0));
 
   return (
@@ -53,6 +52,27 @@ function Flowline({ target }: { target: RefObject<HTMLElement> }) {
           style={{ top, opacity: packetOpacity }}
         />
       )}
+    </div>
+  );
+}
+
+/**
+ * One continuous process line behind all stages: a source marker at the top,
+ * the flowline, and an end marker at the bottom. Stages only draw their bubbles.
+ */
+export function ProcessLine({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={ref} className="relative">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Container className="relative h-full">
+          <Flowline target={ref} />
+          <span className={`absolute ${LINE_X} top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-panel`} />
+          <span className={`absolute ${LINE_X} bottom-0 h-3 w-3 -translate-x-1/2 translate-y-1/2 bg-ink`} />
+        </Container>
+      </div>
+      {children}
     </div>
   );
 }
@@ -79,19 +99,12 @@ export function Stage({
   /** Optional element at the right of the header (e.g. a link). */
   aside?: ReactNode;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
   return (
-    <div ref={ref} className="relative">
+    <div className="relative">
       <Container className="relative">
-        <Flowline target={ref} />
         <div className={`py-20 sm:py-28 ${INDENT}`}>
           <header className="relative mb-12 sm:mb-14">
-            {/* Flow-direction arrow on the line, then the instrument bubble */}
-            <span
-              aria-hidden="true"
-              className={`absolute ${BUBBLE_X} -top-6 h-0 w-0 -translate-x-1/2 border-x-[5px] border-t-[7px] border-x-transparent border-t-ink/40`}
-            />
+            {/* Instrument bubble on the line */}
             <span
               aria-hidden="true"
               className={`absolute ${BUBBLE_X} -top-1 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full border-2 border-ink bg-plate font-condensed text-[13px] font-semibold text-ink`}

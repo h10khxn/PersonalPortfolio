@@ -9,17 +9,16 @@ export default function Hero() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [animationComplete, setAnimationComplete] = useState(false);
   const command = "npm install hamdan-khan";
-  const [showVideo, setShowVideo] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  useEffect(() => { setShowVideo(true); }, []);
-
+  // iOS only autoplays inline video that is muted, so set both flags on the element.
   useEffect(() => {
     if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
       videoRef.current.muted = true;
       videoRef.current.play().catch(() => {});
     }
-  }, [showVideo]);
+  }, []);
 
   useEffect(() => {
     if (phase === 0) {
@@ -71,20 +70,17 @@ export default function Hero() {
       />
 
       {/* Desktop video */}
-      {showVideo && (
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none hidden md:block"
-          {...({ defaultMuted: true } as any)}
-        >
-          <source src="/spacevid-ios-small.mp4" type="video/mp4" />
-        </video>
-      )}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none hidden md:block"
+      >
+        <source src="/spacevid-ios-small.mp4" type="video/mp4" />
+      </video>
 
       {/* Dark overlay — keeps text readable over the video */}
       <motion.div

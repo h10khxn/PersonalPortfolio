@@ -36,7 +36,12 @@ function Flowline({ target }: { target: RefObject<HTMLElement> }) {
     const el = target.current;
     if (!el) return 0;
     const rect = el.getBoundingClientRect();
-    const p = (window.innerHeight * 0.6 - rect.top) / rect.height;
+    const vh = window.innerHeight;
+    // The fill tracks a point 60% down the screen, which slides to the bottom
+    // over the last screenful so the line can finish when the page ends.
+    const toBottom = document.documentElement.scrollHeight - (window.scrollY + vh);
+    const ease = Math.min(1, Math.max(0, 1 - toBottom / vh));
+    const p = (vh * (0.6 + 0.4 * ease) - rect.top) / rect.height;
     return Math.min(1, Math.max(0, p));
   });
   const top = useTransform(progress, (v) => `${v * 100}%`);

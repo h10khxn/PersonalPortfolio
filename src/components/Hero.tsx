@@ -139,8 +139,20 @@ export default function Hero() {
         Scales from 320px phones → 4K TVs via progressive max-w steps.
         pt-20 clears the fixed header; pb-24 clears the scroll indicator.
       */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-20 pb-28 sm:pb-24">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 pt-20 pb-28 sm:pb-24 lg:flex lg:items-center lg:justify-between lg:gap-12">
         <div className="w-full max-w-sm sm:max-w-lg lg:max-w-2xl xl:max-w-3xl">
+
+          {/* Small portrait on phones/tablets; the large one is in the right column on desktop */}
+          <motion.img
+            src="/headshot.png"
+            alt="Hamdan Khan"
+            width={64}
+            height={64}
+            className="lg:hidden w-16 h-16 rounded-full object-cover object-[50%_12%] bg-gradient-to-b from-slate-700 to-slate-900 ring-2 ring-teal-400/40 mb-4"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+          />
 
           {/* Status badge */}
           <motion.div
@@ -293,6 +305,24 @@ export default function Hero() {
             </>
           )}
         </div>
+
+        {/* Desktop portrait */}
+        <motion.div
+          className="hidden lg:block flex-shrink-0"
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
+        >
+          <div className="relative w-64 h-64 xl:w-80 xl:h-80 rounded-full p-[3px] bg-gradient-to-br from-teal-400/70 via-cyan-400/30 to-transparent shadow-[0_0_60px_-15px_rgba(20,184,166,0.5)]">
+            <img
+              src="/headshot.png"
+              alt="Hamdan Khan"
+              width={320}
+              height={320}
+              className="w-full h-full rounded-full object-cover object-[50%_12%] bg-gradient-to-b from-slate-700 to-slate-900"
+            />
+          </div>
+        </motion.div>
       </div>
 
       {/* ── Scroll indicator ─────────────────────────────────────────── */}

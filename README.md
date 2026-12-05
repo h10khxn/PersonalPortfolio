@@ -7,7 +7,7 @@ My personal portfolio: a React + TypeScript single-page app, live at **[hamdankh
 - **Experience**: Jr. Data Analyst at Ontario Tech University (Office of the President), Protection, Control & Automation co-op at Hydro One, and Software Engineer Intern at Wouessi Digital
 - **Projects**: an LLM-powered nuclear workforce skill-demand pipeline, a rock-paper-scissors AI that predicts your next move, QLoRA fine-tuning experiments, and more
 - **Blog**: write-ups on CI/CD, data parsing and telemetry reliability
-- **Live GitHub activity feed** pulled from the GitHub API
+- **Live GitHub activity feed** pulled from the GitHub API, cached in the browser for 30 minutes
 
 ## Stack
 
@@ -29,9 +29,10 @@ npm run lint     # ESLint 9 (flat config in eslint.config.js)
 ```
 src/
   components/   page sections (Hero, Experience, ProjectsAndDetails, Skills, ...)
+                and ui.tsx (shared Container, SectionHeader, Reveal, Tag)
   pages/        Portfolio, BlogIndex, BlogPost
   data/posts.ts blog content
-public/         images, hero video, resume.pdf, robots.txt, sitemap.xml
+public/         images, resume.pdf, robots.txt, sitemap.xml
 ```
 
 Project, experience and skill data live at the top of their component files, so updating content is a one-file change.

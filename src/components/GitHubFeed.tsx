@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { Github, GitCommit, GitBranch, GitPullRequest, Star, ExternalLink, RefreshCw, BookOpen, type LucideIcon } from 'lucide-react';
+import { SectionBody, SectionHeader, Reveal, cardClass } from './ui';
 
 // ─── Types ──────────────────────────────────────────────────────────────────────
 
@@ -35,8 +35,6 @@ interface GitHubRepo {
 interface FeedItem {
   id: string;
   icon: LucideIcon;
-  iconColor: string;
-  iconBg: string;
   label: string;
   repo: string;
   repoUrl: string;
@@ -76,7 +74,7 @@ function computeLangStats(repos: GitHubRepo[]): LangStat[] {
 
 function timeAgo(dateStr: string): string {
   const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
-  if (diff < 60) return `${diff}s ago`;
+  if (diff < 60) return "just now";
   if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
   if (diff < 2592000) return `${Math.floor(diff / 86400)}d ago`;
@@ -99,8 +97,6 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
       items.push({
         id: ev.id,
         icon: GitCommit,
-        iconColor: 'text-teal-400',
-        iconBg: 'bg-teal-500/15',
         label: msg,
         repo: repoName,
         repoUrl,
@@ -111,8 +107,6 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
       items.push({
         id: ev.id,
         icon: GitBranch,
-        iconColor: 'text-violet-400',
-        iconBg: 'bg-violet-500/15',
         label: `Created branch "${ev.payload.ref}"`,
         repo: repoName,
         repoUrl,
@@ -123,8 +117,6 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
       items.push({
         id: ev.id,
         icon: BookOpen,
-        iconColor: 'text-emerald-400',
-        iconBg: 'bg-emerald-500/15',
         label: `Created repository`,
         repo: repoName,
         repoUrl,
@@ -138,8 +130,6 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
       items.push({
         id: ev.id,
         icon: GitPullRequest,
-        iconColor: pr.merged ? 'text-violet-400' : 'text-cyan-400',
-        iconBg: pr.merged ? 'bg-violet-500/15' : 'bg-cyan-500/15',
         label: pr.title ? pr.title.slice(0, 72) : `${verb} pull request${number ? ` #${number}` : ''}`,
         repo: repoName,
         repoUrl,
@@ -150,8 +140,6 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
       items.push({
         id: ev.id,
         icon: Star,
-        iconColor: 'text-amber-400',
-        iconBg: 'bg-amber-500/15',
         label: `Starred repository`,
         repo: repoName,
         repoUrl,
@@ -164,307 +152,262 @@ function parseEvents(events: GitHubEvent[]): FeedItem[] {
   return items;
 }
 
-// ─── Skeleton ───────────────────────────────────────────────────────────────────
+// Unexpected API data should empty the list, not crash the page.
+function safeParse(events: GitHubEvent[]): FeedItem[] {
+  try {
+    return parseEvents(events);
+  } catch {
+    return [];
+  }
+}
 
-function Skeleton() {
+// ─── Cache ──────────────────────────────────────────────────────────────────────
+// GitHub allows 60 unauthenticated requests per hour per visitor and each load
+// uses 2, so results are cached in the browser for 30 minutes. If GitHub refuses
+// a request, older cached data is shown; with no cache, a link card is shown.
+
+const USER = 'h10khxn';
+const CACHE_KEY = 'gh-feed-v2';
+const CACHE_TTL_MS = 30 * 60 * 1000;
+
+interface FeedCache {
+  at: number;
+  events: GitHubEvent[];
+  repos: GitHubRepo[];
+}
+
+function readCache(): FeedCache | null {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    return raw ? (JSON.parse(raw) as FeedCache) : null;
+  } catch {
+    return null;
+  }
+}
+
+const isFresh = (c: FeedCache | null) => !!c && Date.now() - c.at < CACHE_TTL_MS;
+
+// Keep only the fields the UI uses so the cache stays small.
+function trimEvents(events: GitHubEvent[]): GitHubEvent[] {
+  return events.map(({ id, type, repo, created_at, payload }) => ({
+    id,
+    type,
+    repo: { name: repo.name, url: repo.url },
+    created_at,
+    payload: {
+      commits: payload.commits?.slice(0, 1).map(({ message, sha }) => ({ message, sha })),
+      ref: payload.ref,
+      ref_type: payload.ref_type,
+      head: payload.head,
+      number: payload.number,
+      pull_request: payload.pull_request && {
+        title: payload.pull_request.title,
+        merged: payload.pull_request.merged,
+        html_url: payload.pull_request.html_url,
+        number: payload.pull_request.number,
+      },
+      action: payload.action,
+    },
+  }));
+}
+
+function trimRepos(repos: GitHubRepo[]): GitHubRepo[] {
+  return repos.map(({ name, html_url, language, pushed_at, stargazers_count, description }) => ({
+    name, html_url, language, pushed_at, stargazers_count, description,
+  }));
+}
+
+// ─── Pieces ─────────────────────────────────────────────────────────────────────
+
+function Skeleton({ rows }: { rows: number }) {
   return (
-    <div className="space-y-2">
-      {[...Array(5)].map((_, i) => (
-        <div key={i} className="flex items-center gap-3 p-3.5 rounded-xl border border-white/5 bg-white/[0.02]">
-          <div className="w-8 h-8 rounded-lg bg-white/5 animate-pulse flex-shrink-0" />
-          <div className="flex-1 space-y-2">
-            <div className="h-3 bg-white/5 rounded animate-pulse w-3/4" />
-            <div className="h-2.5 bg-white/5 rounded animate-pulse w-1/3" />
-          </div>
-          <div className="h-2.5 bg-white/5 rounded animate-pulse w-12 flex-shrink-0" />
+    <div className="space-y-3 p-5">
+      {[...Array(rows)].map((_, i) => (
+        <div key={i} className="space-y-2">
+          <div className="h-3 w-3/4 animate-pulse rounded bg-white/5" />
+          <div className="h-2.5 w-1/3 animate-pulse rounded bg-white/5" />
         </div>
       ))}
     </div>
   );
 }
 
-function RepoSkeleton() {
+function ProfileLink({ className = '' }: { className?: string }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      {[...Array(3)].map((_, i) => (
-        <div key={i} className="p-4 rounded-xl border border-white/5 bg-white/[0.02] space-y-3">
-          <div className="h-3.5 bg-white/5 rounded animate-pulse w-2/3" />
-          <div className="h-2.5 bg-white/5 rounded animate-pulse w-full" />
-          <div className="h-2.5 bg-white/5 rounded animate-pulse w-1/2" />
-        </div>
-      ))}
-    </div>
+    <a
+      href={`https://github.com/${USER}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-teal-400 focus:outline-none focus-visible:underline ${className}`}
+    >
+      View profile on GitHub <ExternalLink className="h-3.5 w-3.5" />
+    </a>
   );
 }
 
 // ─── Component ──────────────────────────────────────────────────────────────────
 
 export default function GitHubFeed() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: true, margin: '-8% 0px' });
+  const [feed, setFeed] = useState<FeedCache | null>(readCache);
+  const [loading, setLoading] = useState(() => !isFresh(readCache()));
+  const [failed, setFailed] = useState(false);
 
-  const [items, setItems] = useState<FeedItem[]>([]);
-  const [repos, setRepos] = useState<GitHubRepo[]>([]);
-  const [langStats, setLangStats] = useState<LangStat[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState<string>('');
-
-  // Fetches the feed and updates state from promise callbacks only, so it can
-  // run from the mount effect without a synchronous setState.
+  // State is only set inside promise callbacks, so this is safe to start from
+  // the mount effect.
   const loadFeed = () =>
     Promise.all([
-      fetch('https://api.github.com/users/h10khxn/events/public?per_page=30'),
-      fetch('https://api.github.com/users/h10khxn/repos?sort=pushed&per_page=20'),
+      fetch(`https://api.github.com/users/${USER}/events/public?per_page=30`),
+      fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=20`),
     ])
       .then(([evRes, repoRes]) => {
-        if (!evRes.ok || !repoRes.ok) throw new Error();
+        if (!evRes.ok || !repoRes.ok) throw new Error(`GitHub ${evRes.status}/${repoRes.status}`);
         return Promise.all([
           evRes.json() as Promise<GitHubEvent[]>,
           repoRes.json() as Promise<GitHubRepo[]>,
         ]);
       })
-      .then(([events, repoData]) => {
-        setItems(parseEvents(events));
-        setRepos(repoData.slice(0, 3));
-        setLangStats(computeLangStats(repoData));
-        setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      .then(([events, repos]) => {
+        const next: FeedCache = { at: Date.now(), events: trimEvents(events), repos: trimRepos(repos) };
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(next)); } catch { /* storage full or blocked */ }
+        setFeed(next);
+        setFailed(false);
       })
-      .catch(() => setError(true))
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
 
-  // Manual refresh: show the loading state, then reload.
-  const fetchAll = () => {
+  const refresh = () => {
     setLoading(true);
-    setError(false);
     loadFeed();
   };
 
-  // Initial state is already loading=true / error=false.
-  useEffect(() => { loadFeed(); }, []);
+  useEffect(() => {
+    if (!isFresh(readCache())) loadFeed();
+  }, []);
 
-  if (error && !loading) return null;
+  const items = feed ? safeParse(feed.events) : [];
+  const repos = feed ? feed.repos.slice(0, 3) : [];
+  const langStats = feed ? computeLangStats(feed.repos) : [];
 
   return (
-    <div
-      ref={sectionRef}
-      className="relative overflow-hidden"
-    >
-      <div className="relative z-20 px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
-        <div className="max-w-3xl mx-auto">
+    <SectionBody>
+      <SectionHeader
+        eyebrow="Activity"
+        title="On GitHub"
+        description={<>Recent public activity from <a href={`https://github.com/${USER}`} target="_blank" rel="noopener noreferrer" className="text-zinc-200 underline decoration-white/20 underline-offset-4 hover:text-teal-400">@{USER}</a>.</>}
+      />
 
-          {/* Section header */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] }}
-            className="text-center mb-10"
-          >
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <Github className="w-7 h-7 text-violet-400" />
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-indigo-300 to-violet-500">
-                ACTIVITY
-              </h2>
-            </div>
-            <div className="h-px w-24 mx-auto rounded-full bg-gradient-to-r from-violet-400 to-indigo-400 mb-5" />
-            <p className="text-gray-500 text-base max-w-md mx-auto">
-              Live feed from{' '}
-              <a
-                href="https://github.com/h10khxn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-violet-400 hover:text-violet-300 transition-colors"
-              >
-                @h10khxn
-              </a>
-            </p>
-          </motion.div>
-
-          {/* Activity feed card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative rounded-2xl border border-violet-500/15 backdrop-blur-xl overflow-hidden mb-6"
-            style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 100%)' }}
-          >
-            {/* Card header */}
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/5">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs text-gray-400 font-mono">live</span>
-                {lastUpdated && (
-                  <span className="text-xs text-gray-600 font-mono">· {lastUpdated}</span>
-                )}
-              </div>
-              <motion.button
-                onClick={fetchAll}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+      {!feed && !loading ? (
+        // GitHub refused and nothing is cached: link out instead of hiding the section.
+        <Reveal className={`${cardClass} flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between`}>
+          <div className="flex items-center gap-3">
+            <Github className="h-6 w-6 text-zinc-400" />
+            <p className="text-sm text-zinc-400">Live activity couldn't be loaded right now.</p>
+          </div>
+          <ProfileLink />
+        </Reveal>
+      ) : (
+        <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
+          {/* Recent events */}
+          <Reveal className={`${cardClass} overflow-hidden`}>
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+              <span className="text-xs text-zinc-500">
+                {feed ? `Updated ${timeAgo(new Date(feed.at).toISOString())}` : 'Loading…'}
+                {failed && feed && ' · couldn’t refresh, showing saved data'}
+              </span>
+              <button
+                onClick={refresh}
                 disabled={loading}
-                className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-300 transition-colors disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-zinc-200 disabled:opacity-40 focus:outline-none focus-visible:underline"
               >
                 <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
                 Refresh
-              </motion.button>
+              </button>
             </div>
-
-            {/* Events list */}
-            <div className="p-4">
-              {loading ? (
-                <Skeleton />
-              ) : items.length === 0 ? (
-                <p className="text-center text-gray-600 text-sm py-8">No recent activity found.</p>
-              ) : (
-                <div className="space-y-1">
-                  {items.map((item, i) => {
-                    const Icon = item.icon;
-                    return (
-                      <motion.div
-                        key={item.id}
-                        initial={{ opacity: 0, x: -12 }}
-                        animate={isInView ? { opacity: 1, x: 0 } : {}}
-                        transition={{ duration: 0.4, delay: 0.25 + i * 0.05 }}
-                        className="group flex items-center gap-3 p-3 rounded-xl border border-transparent hover:border-white/8 hover:bg-white/[0.03] transition-all duration-200"
-                      >
-                        <div className={`w-8 h-8 rounded-lg ${item.iconBg} flex items-center justify-center flex-shrink-0`}>
-                          <Icon size={14} className={item.iconColor} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm text-gray-300 truncate leading-snug">{item.label}</p>
-                          <a
-                            href={item.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs text-gray-600 hover:text-violet-400 transition-colors font-mono"
-                          >
-                            {item.repo}
-                          </a>
-                        </div>
-                        <div className="flex items-center gap-2 flex-shrink-0">
-                          <span className="text-xs text-gray-600 font-mono">{item.time}</span>
-                          {item.link && (
-                            <a
-                              href={item.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-600 hover:text-gray-300"
-                            >
-                              <ExternalLink size={12} />
-                            </a>
-                          )}
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Footer */}
-            {!loading && items.length > 0 && (
-              <div className="px-5 py-3 border-t border-white/5 flex justify-end">
-                <a
-                  href="https://github.com/h10khxn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-violet-400 transition-colors"
-                >
-                  View full profile <ExternalLink size={11} />
-                </a>
-              </div>
-            )}
-          </motion.div>
-
-          {/* Language distribution */}
-          {!loading && langStats.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mb-6"
-            >
-              <p className="text-xs text-gray-600 font-mono mb-3">// languages</p>
-              {/* Segmented bar */}
-              <div className="flex h-2.5 rounded-full overflow-hidden gap-px mb-3">
-                {langStats.map(({ lang, pct, color }) => (
-                  <motion.div
-                    key={lang}
-                    initial={{ scaleX: 0 }}
-                    animate={isInView ? { scaleX: 1 } : {}}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    style={{ width: `${pct}%`, background: color, transformOrigin: 'left' }}
-                    title={`${lang} ${pct}%`}
-                    className="h-full"
-                  />
-                ))}
-              </div>
-              {/* Labels */}
-              <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-                {langStats.map(({ lang, pct, color }) => (
-                  <div key={lang} className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: color }} />
-                    <span className="text-xs text-gray-400">{lang}</span>
-                    <span className="text-xs text-gray-600 font-mono">{pct}%</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Recently active repos */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.35 }}
-          >
-            <p className="text-xs text-gray-600 font-mono mb-3">// recently active</p>
-            {loading ? (
-              <RepoSkeleton />
+            {loading && !feed ? (
+              <Skeleton rows={5} />
+            ) : items.length === 0 ? (
+              <p className="px-5 py-8 text-center text-sm text-zinc-500">No recent public activity.</p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {repos.map((repo, i) => (
-                  <motion.a
-                    key={repo.name}
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.4, delay: 0.4 + i * 0.07 }}
-                    whileHover={{ scale: 1.02, transition: { duration: 0.15 } }}
-                    className="group flex flex-col gap-2.5 p-4 rounded-xl border border-white/6 bg-white/[0.025] hover:border-violet-500/25 hover:bg-white/[0.04] transition-all duration-200"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-sm font-medium text-gray-200 group-hover:text-violet-300 transition-colors truncate">
-                        {repo.name}
-                      </span>
-                      <ExternalLink size={12} className="text-gray-600 group-hover:text-violet-400 transition-colors flex-shrink-0 mt-0.5" />
-                    </div>
-                    {repo.description && (
-                      <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">{repo.description}</p>
-                    )}
-                    <div className="flex items-center justify-between mt-auto pt-1">
-                      {repo.language ? (
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className="w-2 h-2 rounded-full flex-shrink-0"
-                            style={{ background: LANG_COLORS[repo.language] ?? '#8b949e' }}
-                          />
-                          <span className="text-xs text-gray-500">{repo.language}</span>
-                        </div>
-                      ) : <span />}
-                      <span className="text-xs text-gray-600 font-mono">{timeAgo(repo.pushed_at)}</span>
-                    </div>
-                  </motion.a>
-                ))}
-              </div>
+              <ul className="divide-y divide-white/[0.06]">
+                {items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={item.link ?? item.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-start gap-3 px-5 py-3 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:bg-white/[0.05]"
+                      >
+                        <Icon size={15} className="mt-0.5 flex-shrink-0 text-zinc-500" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm text-zinc-300">{item.label}</span>
+                          <span className="block text-xs text-zinc-500">{item.repo}</span>
+                        </span>
+                        <span className="flex-shrink-0 text-xs text-zinc-500">{item.time}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
-          </motion.div>
+          </Reveal>
 
+          {/* Languages + recently active repos */}
+          <div className="space-y-6">
+            {langStats.length > 0 && (
+              <Reveal className={`${cardClass} p-5`}>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Languages</p>
+                <div className="mb-3 flex h-2 gap-px overflow-hidden rounded-full">
+                  {langStats.map(({ lang, pct, color }) => (
+                    <div key={lang} style={{ width: `${pct}%`, background: color }} title={`${lang} ${pct}%`} className="h-full" />
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                  {langStats.map(({ lang, pct, color }) => (
+                    <span key={lang} className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
+                      <span className="h-2 w-2 rounded-full" style={{ background: color }} />
+                      {lang} <span className="text-zinc-600">{pct}%</span>
+                    </span>
+                  ))}
+                </div>
+              </Reveal>
+            )}
+
+            <Reveal className={`${cardClass} overflow-hidden`}>
+              <p className="border-b border-white/10 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                Recently active
+              </p>
+              {loading && !feed ? (
+                <Skeleton rows={3} />
+              ) : (
+                <ul className="divide-y divide-white/[0.06]">
+                  {repos.map((repo) => (
+                    <li key={repo.name}>
+                      <a
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block px-5 py-3 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:bg-white/[0.05]"
+                      >
+                        <span className="flex items-center justify-between gap-3">
+                          <span className="truncate text-sm font-medium text-zinc-200">{repo.name}</span>
+                          <span className="flex-shrink-0 text-xs text-zinc-500">{timeAgo(repo.pushed_at)}</span>
+                        </span>
+                        {repo.description && (
+                          <span className="mt-1 line-clamp-1 text-xs text-zinc-500">{repo.description}</span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Reveal>
+
+            <ProfileLink />
+          </div>
         </div>
-      </div>
-
-    </div>
+      )}
+    </SectionBody>
   );
 }

@@ -1,4 +1,5 @@
-import { SectionBody, SectionHeader, Reveal, Tag, cardClass } from './ui';
+import type { ReactNode } from 'react';
+import { Stage, Tag } from './ui';
 
 const skills = [
   {
@@ -53,27 +54,34 @@ const skills = [
   },
 ];
 
-export default function Skills() {
+const itemCount = skills.reduce((n, s) => n + s.items.length, 0);
+
+/** `children` renders under the table (the tech logo strip). */
+export default function Skills({ children }: { children?: ReactNode }) {
   return (
-    <SectionBody className="pb-10 sm:pb-12">
-      <SectionHeader
-        eyebrow="Skills"
-        title="What I work with"
-        description="Languages, data and LLM tooling, web back ends, testing, and power-grid control systems."
-      />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((skill, i) => (
-          <Reveal key={skill.category} delay={Math.min(i, 5) * 0.04} className={`${cardClass} p-6`}>
-            <h3 className="text-base font-semibold text-white">{skill.category}</h3>
-            <p className="mt-1 text-sm text-zinc-500">{skill.description}</p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
+    <Stage
+      index="03"
+      name="Schema"
+      log={`${skills.length} groups, ${itemCount} skills`}
+      title="What I work with"
+      description="Languages, data and LLM tooling, web back ends, testing, and power-grid control systems."
+    >
+      <dl className="divide-y divide-ink/15 border-y-2 border-ink">
+        {skills.map((skill) => (
+          <div key={skill.category} className="grid gap-x-10 gap-y-3 py-6 md:grid-cols-[17rem_1fr]">
+            <dt>
+              <span className="block font-semibold text-ink">{skill.category}</span>
+              <span className="mt-1 block text-[15px] leading-snug text-steel">{skill.description}</span>
+            </dt>
+            <dd className="flex flex-wrap content-start gap-1.5">
               {skill.items.map((item) => (
                 <Tag key={item}>{item}</Tag>
               ))}
-            </div>
-          </Reveal>
+            </dd>
+          </div>
         ))}
-      </div>
-    </SectionBody>
+      </dl>
+      {children}
+    </Stage>
   );
 }

@@ -1,4 +1,4 @@
-import { SectionBody, SectionHeader, Reveal, Tag } from './ui';
+import { Stage, Tag } from './ui';
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 // Add new roles here; the list renders them automatically.
@@ -6,7 +6,7 @@ import { SectionBody, SectionHeader, Reveal, Tag } from './ui';
 const experiences = [
   {
     id: 'ontario-tech',
-    company: 'Ontario Tech University · Office of the President',
+    company: 'Ontario Tech University, Office of the President',
     role: 'Jr. Data Analyst',
     type: 'University work program',
     period: 'Sep 2026 – Apr 2027',
@@ -135,50 +135,51 @@ type Role = (typeof experiences)[number];
 
 export default function Experience() {
   return (
-    <SectionBody>
-      <SectionHeader
-        eyebrow="Experience"
-        title="Where I've worked"
-        description="Data engineering, LLM pipelines and power-grid control systems."
-      />
-      <div className="divide-y divide-white/[0.06] border-t border-white/[0.06]">
+    <Stage
+      index="01"
+      name="Ingest"
+      log={`${experiences.length} roles`}
+      title="Where I've worked"
+      description="Data engineering, LLM pipelines and power-grid control systems."
+    >
+      <div className="divide-y divide-ink/15 border-y border-ink/15">
         {experiences.map((exp) => (
           <RoleEntry key={exp.id} exp={exp} />
         ))}
       </div>
-    </SectionBody>
+    </Stage>
   );
 }
 
 function RoleEntry({ exp }: { exp: Role }) {
   return (
-    <Reveal className="grid gap-4 py-10 md:grid-cols-[13rem_1fr] md:gap-10">
+    <article className="grid gap-5 py-10 md:grid-cols-[12rem_1fr] md:gap-10">
       {/* Left: when and where */}
-      <div className="text-sm text-zinc-500 space-y-1">
-        <p className="font-medium text-zinc-300">{exp.period}</p>
-        <p>{exp.duration} · {exp.type}</p>
+      <div className="font-condensed text-[15px] leading-snug text-steel">
+        <p className="font-semibold text-ink">{exp.period}</p>
+        <p className="mt-1">{exp.duration.toLowerCase()}, {exp.type.toLowerCase()}</p>
         <p>{exp.location}</p>
         {exp.current && (
-          <p className="inline-flex items-center gap-1.5 pt-1 text-teal-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+          <p className="mt-2 inline-flex items-center gap-2 font-semibold text-process">
+            <span className="h-2 w-2 rotate-45 bg-process" />
             Current
           </p>
         )}
       </div>
 
       {/* Right: role, grouped highlights, stack */}
-      <div>
-        <h3 className="text-xl font-semibold text-white">{exp.role}</h3>
-        <p className="mt-1 text-zinc-400">{exp.company}</p>
+      <div className="max-w-3xl">
+        <h3 className="font-expanded text-2xl font-bold tracking-[-0.01em] text-ink">{exp.role}</h3>
+        <p className="mt-1 text-steel">{exp.company}</p>
 
-        <div className="mt-6 space-y-6">
+        <div className="mt-7 space-y-7">
           {exp.groups.map((group) => (
             <div key={group.name}>
-              <h4 className="text-sm font-semibold text-zinc-200">{group.name}</h4>
-              <ul className="mt-2 space-y-2">
+              <h4 className="text-[15px] font-semibold text-ink">{group.name}</h4>
+              <ul className="mt-2.5 space-y-2">
                 {group.items.map((item, i) => (
-                  <li key={i} className="flex gap-3 text-sm leading-relaxed text-zinc-400">
-                    <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-zinc-600" />
+                  <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-steel">
+                    <span className="mt-[0.7em] h-px w-3 flex-shrink-0 bg-ink/40" />
                     {item}
                   </li>
                 ))}
@@ -187,12 +188,12 @@ function RoleEntry({ exp }: { exp: Role }) {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-7 flex flex-wrap gap-1.5">
           {exp.stack.map((tag) => (
             <Tag key={tag}>{tag}</Tag>
           ))}
         </div>
       </div>
-    </Reveal>
+    </article>
   );
 }

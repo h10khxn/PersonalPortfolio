@@ -8,17 +8,17 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] bg-[#0a0a0b] py-8">
-      <Container className="flex flex-col items-center justify-between gap-4 text-sm text-zinc-500 sm:flex-row">
+    <footer className="border-t-2 border-ink py-8">
+      <Container className="flex flex-col items-center justify-between gap-4 text-[15px] text-steel sm:flex-row">
         <p>© {new Date().getFullYear()} Hamdan Khan</p>
         <nav className="flex items-center gap-6" aria-label="Footer">
           {links.map(({ label, href }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
               {label}
             </a>
           ))}
-          <Link to="/blog" className="transition-colors hover:text-white">Blog</Link>
-          <a href="/resume.pdf" className="transition-colors hover:text-white">Résumé</a>
+          <Link to="/blog" className="transition-colors hover:text-ink">Blog</Link>
+          <a href="/resume.pdf" className="transition-colors hover:text-ink">Résumé</a>
         </nav>
       </Container>
     </footer>

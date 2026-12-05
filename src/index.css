@@ -7,7 +7,12 @@ html {
 }
 
 body {
-  @apply bg-[#0a0a0b] text-zinc-300 antialiased;
+  @apply bg-panel font-sans text-ink antialiased;
+}
+
+::selection {
+  background: #1c4f94;
+  color: #f1f2ee;
 }
 
 body,
@@ -23,15 +28,15 @@ html {
   overflow-x: hidden;
 }
 
-/* Section surfaces: sections alternate between these two so neighbours
-   read as distinct blocks. Kept neutral; teal is reserved for accents. */
-.surface-base {
-  background-color: #0a0a0b;
-}
-.surface-alt {
-  background-color: #111113;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+@layer utilities {
+  /* Archivo's width axis: expanded for headlines, condensed for data */
+  .font-expanded {
+    font-stretch: 125%;
+  }
+  .font-condensed {
+    font-stretch: 75%;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 /* Tech logo carousel: constant-speed scroll */

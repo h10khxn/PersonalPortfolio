@@ -11,7 +11,7 @@ export default function App() {
   return (
     // reducedMotion="user": skip movement for visitors who turn motion off in their OS
     <MotionConfig reducedMotion="user">
-      <Suspense fallback={<div className="min-h-screen bg-[#0a0a0b]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-panel" />}>
         <Routes>
           <Route path="/" element={<Portfolio />} />
           <Route path="/project/:id" element={<Portfolio />} />

@@ -4,7 +4,6 @@ import { Autoplay, FreeMode } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
 import { useReducedMotion } from 'framer-motion';
-import { Container } from './ui';
 
 const technologies = [
   { name: "Java",       logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original-wordmark.svg" },
@@ -34,13 +33,12 @@ const TechWheel: React.FC = () => {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="pb-20 sm:pb-24">
-      <Container>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500">Tools I use often</p>
+    <div className="mt-16">
+        <p className="mb-1 font-condensed text-[15px] font-semibold text-ink">Tools I use often</p>
           <div className="relative">
             {/* Edge fades in the section's own colour */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#111113] to-transparent sm:w-24" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#111113] to-transparent sm:w-24" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-panel to-transparent sm:w-24" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-panel to-transparent sm:w-24" />
 
             <div className="overflow-hidden">
               <Swiper
@@ -72,11 +70,11 @@ const TechWheel: React.FC = () => {
                       <img
                         src={tech.logo}
                         alt=""
-                        className="h-10 w-10 object-contain opacity-80 md:h-12 md:w-12"
+                        className="h-10 w-10 object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-12 md:w-12"
                         loading="lazy"
                         draggable="false"
                       />
-                      <span className="text-xs text-zinc-400">
+                      <span className="font-condensed text-[13px] text-steel">
                         {tech.name}
                       </span>
                     </div>
@@ -85,7 +83,6 @@ const TechWheel: React.FC = () => {
               </Swiper>
             </div>
           </div>
-      </Container>
     </div>
   );
 };

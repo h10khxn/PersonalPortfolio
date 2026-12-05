@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { ArrowLeft, ArrowRight, Globe, Github } from 'lucide-react';
-import { Container, SectionBody, SectionHeader, Reveal, Tag, cardClass } from './ui';
+import { ArrowLeft, Globe, Github } from 'lucide-react';
+import { Stage, Tag, cardClass, buttonSecondary } from './ui';
 
 interface Project {
   id: number;
@@ -106,8 +107,8 @@ const projects: Project[] = [
   {
     id: 9,
     title: "Personal Portfolio",
-    summary: "This site: a React + TypeScript SPA with a blog, GitHub activity feed and Netlify CI/CD.",
-    description: "Designed and built this portfolio from scratch — a React + TypeScript SPA with a video hero, teal/cyan dark theme, responsive project grid, blog section, GitHub activity feed, and CI/CD deployment via Netlify. Researched web security (SQL injection, XSS, SSRF) and shipped security headers and a content security policy.",
+    summary: "This site: a React + TypeScript SPA with a blog, GitHub activity feed, CI and Netlify deploys.",
+    description: "Designed and built this portfolio from scratch: a React + TypeScript SPA laid out as a process-flow diagram, with a blog, a cached GitHub activity feed, and CI through GitHub Actions with deploys on Netlify. Researched web security (SQL injection, XSS, SSRF) and shipped security headers and a content security policy.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "Netlify"],
     image: "/logo-card.webp",
     date: "2025",
@@ -117,87 +118,83 @@ const projects: Project[] = [
   },
 ];
 
-// Small label for unfinished work (e.g. "Exploration", "In progress")
+// Amber is reserved for unfinished work (e.g. "Exploration", "In progress")
 const StatusBadge = ({ status }: { status: string }) => (
-  <span className="rounded-md border border-amber-400/30 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-amber-300">
+  <span className="inline-flex items-center gap-1.5 font-condensed text-[13px] font-semibold text-alarm-text">
+    <span className="h-2 w-2 rounded-full border-2 border-alarm" />
     {status}
   </span>
 );
 
+/** Year and/or status, whichever the project has. */
 const Meta = ({ project }: { project: Project }) =>
   project.date || project.status ? (
-    <div className="mb-2 flex items-center gap-2 text-xs text-zinc-500">
+    <div className="flex items-center gap-3 font-condensed text-[14px] text-steel">
       {project.date && <span>{project.date}</span>}
       {project.status && <StatusBadge status={project.status} />}
     </div>
   ) : null;
 
-// ─── Project Card ────────────────────────────────────────────────────────────
+/** Photos are toned to the process blue so stock images and screenshots read as one set. */
+const ToneImage = ({ src, className = '' }: { src: string; className?: string }) => (
+  <div className={`relative overflow-hidden bg-process ${className}`}>
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover opacity-90 mix-blend-multiply contrast-125 grayscale transition-[filter] duration-300 group-hover:grayscale-0"
+    />
+  </div>
+);
 
-// Projects with these ids get a larger, two-column card on desktop.
+// Projects with these ids are shown large, above the table.
 const FEATURED_IDS = [1, 2];
 
-const ProjectCard = ({ project, featured, index }: {
-  project: Project;
-  featured: boolean;
-  index: number;
-}) => {
-  const techLimit = featured ? 5 : 3;
-  // The second featured card sits on the right on desktop so the grid zig-zags.
-  const placement = featured
-    ? `sm:col-span-2 ${project.id === FEATURED_IDS[1] ? 'lg:col-start-2' : ''}`
-    : '';
+const FeaturedCard = ({ project }: { project: Project }) => (
+  <Link
+    to={`/project/${project.id}`}
+    className={`group flex flex-col overflow-hidden ${cardClass} transition-colors hover:border-ink/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-process`}
+  >
+    <ToneImage src={project.image} className="aspect-[16/9] border-b border-ink/15" />
+    <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <Meta project={project} />
+      <h3 className="mt-2 font-expanded text-xl font-bold leading-tight tracking-[-0.01em] text-ink group-hover:text-process sm:text-2xl">
+        {project.title}
+      </h3>
+      <p className="mt-3 text-[15px] leading-relaxed text-steel">{project.summary}</p>
+      <div className="mt-6 flex flex-wrap gap-1.5">
+        {project.tech.slice(0, 5).map((tech) => (
+          <Tag key={tech}>{tech}</Tag>
+        ))}
+      </div>
+    </div>
+  </Link>
+);
 
-  return (
-    <Reveal className={placement} delay={Math.min(index, 4) * 0.04}>
-      <Link
-        to={`/project/${project.id}`}
-        className={`group flex h-full flex-col overflow-hidden ${cardClass} transition-colors duration-200 hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
-          featured ? 'md:flex-row' : ''
-        }`}
-      >
-        <div className={`relative flex-shrink-0 overflow-hidden border-white/10 bg-zinc-900 ${featured ? 'aspect-video border-b md:aspect-auto md:min-h-[260px] md:w-1/2 md:border-b-0 md:border-r' : 'aspect-video border-b'}`}>
-          <img
-            src={project.image}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover opacity-90 transition-opacity duration-200 group-hover:opacity-100"
-          />
-        </div>
-
-        <div className={`flex flex-1 flex-col ${featured ? 'p-6 sm:p-7' : 'p-5'}`}>
-          {featured && (
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-400">Featured</p>
-          )}
-          <Meta project={project} />
-          <h3 className={`font-semibold leading-snug text-white ${featured ? 'text-xl sm:text-2xl' : 'text-lg'}`}>
-            {project.title}
-          </h3>
-          <p className={`mt-2 mb-5 text-sm leading-relaxed text-zinc-400 ${featured ? 'line-clamp-3' : 'line-clamp-2'}`}>
-            {project.summary}
-          </p>
-          <div className="mt-auto flex flex-wrap items-center gap-1.5">
-            {project.tech.slice(0, techLimit).map((tech) => (
-              <Tag key={tech}>{tech}</Tag>
-            ))}
-            {project.tech.length > techLimit && (
-              <span className="text-xs text-zinc-500">+{project.tech.length - techLimit}</span>
-            )}
-          </div>
-          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors group-hover:text-teal-400">
-            View details
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </div>
-      </Link>
-    </Reveal>
-  );
-};
+/** One row of the records table; the whole row opens the project. */
+const ProjectRow = ({ project }: { project: Project }) => (
+  <li>
+    <Link
+      to={`/project/${project.id}`}
+      className="group grid gap-x-8 gap-y-2 px-1 py-5 transition-colors hover:bg-plate focus:outline-none focus-visible:bg-plate sm:px-4 md:grid-cols-[1fr_15rem_7rem]"
+    >
+      <div>
+        <h3 className="font-semibold text-ink group-hover:text-process group-hover:underline decoration-2 underline-offset-4">
+          {project.title}
+        </h3>
+        <p className="mt-1 text-[15px] leading-relaxed text-steel">{project.summary}</p>
+      </div>
+      <p className="font-condensed text-[14px] leading-relaxed text-steel md:pt-0.5">
+        {project.tech.slice(0, 3).join(', ')}
+      </p>
+      <div className="md:pt-0.5 md:text-right">
+        <Meta project={project} />
+      </div>
+    </Link>
+  </li>
+);
 
 // ─── Main Component ──────────────────────────────────────────────────────────
-
-const linkButton =
-  'inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-white/30 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400';
 
 export default function ProjectsAndDetails() {
   const { id } = useParams<{ id: string }>();
@@ -211,76 +208,101 @@ export default function ProjectsAndDetails() {
       : { path: '/' }
   );
 
+  // Opening a project shows its record in place, so bring it into view.
+  useEffect(() => {
+    if (id) document.getElementById('projects')?.scrollIntoView();
+  }, [id]);
+
   // ── Detail view ────────────────────────────────────────────────────────────
   if (project) {
     return (
-      <div className="min-h-screen py-20 sm:py-24">
-        <Container className="max-w-3xl">
+      <Stage
+        index="02"
+        name="Transform"
+        log="Project record"
+        title={project.title}
+        aside={
           <button
-            onClick={() => navigate('/')}
-            className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white focus:outline-none focus-visible:underline"
+            onClick={() => {
+              navigate('/');
+              requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView());
+            }}
+            className="inline-flex items-center gap-2 text-[15px] font-semibold text-process underline decoration-2 underline-offset-4 hover:text-process-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-process"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to projects
+            Back to all projects
           </button>
+        }
+      >
+        <article className="grid gap-10 lg:grid-cols-[1fr_22rem]">
+          <div className="max-w-2xl">
+            <Meta project={project} />
+            <p className="mt-3 text-[17px] leading-[1.7] text-steel">{project.description}</p>
 
-          <Reveal>
-            <div className={`overflow-hidden ${cardClass}`}>
-              <div className="aspect-video border-b border-white/10 bg-zinc-900">
-                <img src={project.image} alt="" className="h-full w-full object-cover" />
-              </div>
-
-              <div className="p-6 sm:p-8">
-                <Meta project={project} />
-                <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                  {project.title}
-                </h2>
-                <p className="mt-4 leading-relaxed text-zinc-400">{project.description}</p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
-                    <Tag key={tech}>{tech}</Tag>
-                  ))}
-                </div>
-
-                {project.links && (
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    {project.links.live && (
-                      <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={linkButton}>
-                        <Globe className="h-4 w-4" />
-                        Live site
-                      </a>
-                    )}
-                    {project.links.github && (
-                      <a href={project.links.github} target="_blank" rel="noopener noreferrer" className={linkButton}>
-                        <Github className="h-4 w-4" />
-                        View code
-                      </a>
-                    )}
-                  </div>
+            {project.links && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.links.live && (
+                  <a href={project.links.live} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+                    <Globe className="h-4 w-4" />
+                    Open live site
+                  </a>
+                )}
+                {project.links.github && (
+                  <a href={project.links.github} target="_blank" rel="noopener noreferrer" className={buttonSecondary}>
+                    <Github className="h-4 w-4" />
+                    View code
+                  </a>
                 )}
               </div>
+            )}
+          </div>
+
+          <aside>
+            <ToneImage src={project.image} className={`group aspect-[4/3] ${cardClass}`} />
+            <p className="mt-6 font-condensed text-[15px] font-semibold text-ink">Built with</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {project.tech.map((tech) => (
+                <Tag key={tech}>{tech}</Tag>
+              ))}
             </div>
-          </Reveal>
-        </Container>
-      </div>
+          </aside>
+        </article>
+      </Stage>
     );
   }
 
-  // ── Grid view ──────────────────────────────────────────────────────────────
+  // ── Overview ───────────────────────────────────────────────────────────────
+  const featured = FEATURED_IDS.map((fid) => projects.find((p) => p.id === fid)).filter(
+    (p): p is Project => Boolean(p)
+  );
+  const rest = projects.filter((p) => !FEATURED_IDS.includes(p.id));
+
   return (
-    <SectionBody>
-      <SectionHeader
-        eyebrow="Projects"
-        title="Things I've built"
-        description="Open any card for the full write-up."
-      />
-      {/* Featured cards span two columns from the sm breakpoint up */}
-      <div className="grid grid-flow-row-dense grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-        {projects.map((p, i) => (
-          <ProjectCard key={p.id} project={p} index={i} featured={FEATURED_IDS.includes(p.id)} />
+    <Stage
+      index="02"
+      name="Transform"
+      log={`${projects.length} projects, ${featured.length} featured`}
+      title="Things I've built"
+      description="Select a project for the full write-up."
+    >
+      <div className="grid gap-6 md:grid-cols-2">
+        {featured.map((p) => (
+          <FeaturedCard key={p.id} project={p} />
         ))}
       </div>
-    </SectionBody>
+
+      <div className="mt-14">
+        <div className="hidden gap-x-8 border-b-2 border-ink px-4 pb-2 font-condensed text-[14px] font-semibold text-ink md:grid md:grid-cols-[1fr_15rem_7rem]">
+          <span>Project</span>
+          <span>Built with</span>
+          <span className="text-right">Year or status</span>
+        </div>
+        <ul className="divide-y divide-ink/15 border-b border-ink/15 border-t-2 border-t-ink md:border-t-0">
+          {rest.map((p) => (
+            <ProjectRow key={p.id} project={p} />
+          ))}
+        </ul>
+      </div>
+    </Stage>
   );
 }

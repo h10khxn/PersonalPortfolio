@@ -2,12 +2,19 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Clock, ArrowRight } from 'lucide-react';
 import { posts } from '../data/posts';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 function formatDate(d: string) {
   return new Date(d).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 export default function BlogIndex() {
+  usePageMeta({
+    title: 'Writing',
+    description: 'Notes by Hamdan Khan on data pipelines, CI/CD and testing real-time systems.',
+    path: '/blog',
+  });
+
   return (
     <div className="min-h-screen bg-[#080808] text-white">
       <div className="max-w-2xl mx-auto px-6 py-16">

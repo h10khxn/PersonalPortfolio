@@ -10,15 +10,33 @@ export default function Hero() {
   const [animationComplete, setAnimationComplete] = useState(false);
   const command = "npm install hamdan-khan";
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [loadVideo, setLoadVideo] = useState(false);
+
+  // The 3.4 MB background video is only worth it on larger screens. Mount it
+  // after the page has finished loading, and skip it for phones and for
+  // visitors who prefer reduced motion; they keep the static poster image.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const start = () => { if (mq.matches) setLoadVideo(true); };
+    let timer: number | undefined;
+    if (document.readyState === "complete") timer = window.setTimeout(start, 0);
+    else window.addEventListener("load", start, { once: true });
+    mq.addEventListener("change", start);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", start);
+      mq.removeEventListener("change", start);
+    };
+  }, []);
 
   // iOS only autoplays inline video that is muted, so set both flags on the element.
   useEffect(() => {
-    if (videoRef.current) {
+    if (loadVideo && videoRef.current) {
       videoRef.current.defaultMuted = true;
       videoRef.current.muted = true;
       videoRef.current.play().catch(() => {});
     }
-  }, []);
+  }, [loadVideo]);
 
   useEffect(() => {
     if (phase === 0) {
@@ -61,26 +79,30 @@ export default function Hero() {
     >
       {/* ── Video background ─────────────────────────────────────────── */}
 
-      {/* Mobile static fallback */}
+      {/* Static poster (first video frame): the background on phones, and
+          what desktop shows until the video starts */}
       <img
-        src="/loop-bg.webp"
+        src="/hero-poster.webp"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none block md:hidden"
+        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
       />
 
-      {/* Desktop video */}
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none hidden md:block"
-      >
-        <source src="/spacevid-ios-small.mp4" type="video/mp4" />
-      </video>
+      {/* Desktop video, mounted after page load */}
+      {loadVideo && (
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/hero-poster.webp"
+          className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+        >
+          <source src="/spacevid-ios-small.mp4" type="video/mp4" />
+        </video>
+      )}
 
       {/* Dark overlay — keeps text readable over the video */}
       <motion.div
@@ -133,7 +155,7 @@ export default function Hero() {
 
           {/* Small portrait on phones/tablets; the large one is in the right column on desktop */}
           <motion.img
-            src="/headshot.png"
+            src="/headshot.webp"
             alt="Hamdan Khan"
             width={64}
             height={64}
@@ -304,7 +326,7 @@ export default function Hero() {
         >
           <div className="relative w-64 h-64 xl:w-80 xl:h-80 rounded-full p-[3px] bg-gradient-to-br from-teal-400/70 via-cyan-400/30 to-transparent shadow-[0_0_60px_-15px_rgba(20,184,166,0.5)]">
             <img
-              src="/headshot.png"
+              src="/headshot.webp"
               alt="Hamdan Khan"
               width={320}
               height={320}

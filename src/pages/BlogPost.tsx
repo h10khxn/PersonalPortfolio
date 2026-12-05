@@ -2,6 +2,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Clock } from 'lucide-react';
 import { posts, type ContentBlock } from '../data/posts';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 function formatDate(d: string) {
   return new Date(d).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -50,6 +51,11 @@ export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const post = posts.find(p => p.slug === slug);
+  usePageMeta({
+    title: post ? post.title : 'Post not found',
+    description: post?.excerpt,
+    path: `/blog/${slug ?? ''}`,
+  });
 
   if (!post) {
     return (

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, useInView, useAnimation, useScroll, useTransform } from 'framer-motion';
 import { Code2, Database, Cloud, Layout, Cpu, BrainCircuit, Sparkles } from 'lucide-react';
 

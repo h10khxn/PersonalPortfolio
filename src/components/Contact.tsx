@@ -1,4 +1,3 @@
-import React from 'react';
 import { Github, Linkedin, Mail, Clock, ArrowUpRight, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';

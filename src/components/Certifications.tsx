@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, ExternalLink, Calendar, Building2, CheckCircle } from 'lucide-react';
+import { Award, Calendar, Building2, CheckCircle } from 'lucide-react';
 {/* Links are commented out for now. */}
 const certifications = [
   {
